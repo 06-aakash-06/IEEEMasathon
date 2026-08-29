@@ -136,22 +136,71 @@ python3 scripts/prepare_data.py
 python3 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-### 3. Train a Model
+### 3. Train the CNN Ensemble Members
+Each of ConvNeXt-Tiny, ResNet-50 (`resnet_rso`), and EfficientNet-B0 is fine-tuned from
+ImageNet-pretrained weights independently (`--pretrained` is on by default). Checkpoint
+filenames must match these registry names so `DamageAssessmentPipeline` can find them:
 ```bash
-python3 scripts/train_model.py --model baseline_cnn --epochs 10 --batch_size 32 --lr 1e-3
+python3 scripts/train_model.py --model convnext      --epochs 8 --lr 5e-4 --num_workers 6
+python3 scripts/train_model.py --model resnet_rso     --epochs 8 --lr 1e-3 --num_workers 6
+python3 scripts/train_model.py --model efficientnet   --epochs 8 --lr 1e-3 --num_workers 6
+```
+> Use `--num_workers` matched to your CPU core count (see `sysctl -n hw.ncpu` on macOS) --
+> with `num_workers=0` the PIL-based D4 augmentation pipeline is CPU-bound and epochs can take
+> 10x longer.
+
+### 4. RemoteCLIP (frozen backbone + sklearn head)
+```bash
+python3 scripts/download_remoteclip_weights.py   # ~600MB, resumable
+python3 scripts/fit_remoteclip_head.py           # frozen embeddings -> LogisticRegression head
+```
+Only becomes an active ensemble member once BOTH steps succeed; otherwise the pipeline runs
+on the remaining 4 members and says so explicitly (Screen 6).
+
+### 5. Moondream2 (zero-shot VLM member)
+Weights are ~3.7GB and downloaded lazily on first use -- disabled by default on slow
+connections. Enable with:
+```bash
+export ENABLE_MOONDREAM=1
 ```
 
-### 4. Evaluate Checkpoints & Generate Evaluation Curves
+### 6. Fit the Ensemble Stacker
+Fits both LogisticRegression and LightGBM on a validation-split sample, keeps whichever
+generalizes better on a held-out slice, and saves the calibrated stacker for the live pipeline:
 ```bash
-python3 scripts/evaluate.py --model baseline_cnn --split validation --threshold 0.50
+python3 scripts/fit_ensemble.py --n_samples 500
 ```
 
-### 5. Run Single Image Inference
+### 7. Precompute the Dashboard Corpus
+Screens 1/2/4/5 read a precomputed batch (not live inference on every page load):
+```bash
+python3 scripts/run_batch_assessment.py --n_tiles 400
+```
+
+### 8. Evaluate on the Blind Test Split (touch once)
+```bash
+python3 scripts/evaluate.py --model convnext --checkpoint experiments/results/convnext_best.pt --split test
+```
+
+### 9. Run Single Image Inference (CLI)
 ```bash
 python3 scripts/run_inference.py --image archive/train_another/damage/-95.061275_29.831535.jpeg --explain
 ```
 
-### 6. Launch Streamlit Application
+### 10. Launch the Streamlit App
 ```bash
-streamlit run app/app.py
+export PYTORCH_ENABLE_MPS_FALLBACK=1
+streamlit run app.py
 ```
+Six screens, Streamlit's native multipage convention (`app.py` + `pages/2_zone.py` ..
+`pages/6_notes.py`), `st.session_state` carries `selected_zone_id` / `selected_tile_id`
+between them:
+
+| Screen | File | Purpose |
+|---|---|---|
+| 1 | `app.py` | Dashboard: metric cards, DBSCAN priority map, NOAA HURDAT2 track |
+| 2 | `pages/2_zone.py` | Zone detail: aggregate stats, storm proximity, tile grid |
+| 3 | `pages/3_tile.py` | Tile detail: live 5-model run, Grad-CAM, Moondream2 trace, confirm/flag/clear |
+| 4 | `pages/4_review.py` | Human review queue (mid-confidence tiles only) |
+| 5 | `pages/5_report.py` | Situation report, PDF/CSV export, low-bandwidth SMS digest |
+| 6 | `pages/6_notes.py` | Ensemble member status, thresholds, full audit trail |

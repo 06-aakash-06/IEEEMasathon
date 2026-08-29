@@ -2,6 +2,8 @@
 src/intelligence/spatial.py - Geospatial Damage Clustering and Coordinate Aggregation.
 """
 from typing import Dict, List, Tuple, Any, Optional
+from pathlib import Path
+import math
 import numpy as np
 import pandas as pd
 from sklearn.cluster import DBSCAN
@@ -9,18 +11,31 @@ from sklearn.cluster import DBSCAN
 
 def extract_coordinates_from_filename(filename: str) -> Tuple[Optional[float], Optional[float]]:
     """
-    Extracts (longitude, latitude) from filename formatted as '{lon}_{lat}.jpeg'.
+    Best-effort (longitude, latitude) from a filename formatted as '{lon}_{lat}.ext'.
+
+    This is an optional convenience path, not a requirement: any filename that does not
+    carry parseable, in-range geographic coordinates yields (None, None) so the caller can
+    run in "location unknown" mode. Never raises.
     """
+    if not filename:
+        return None, None
     try:
-        clean_fn = filename.replace('.jpeg', '').replace('.jpg', '').replace('.png', '')
-        parts = clean_fn.split('_')
-        if len(parts) >= 2:
-            lon = float(parts[0])
-            lat = float(parts[1])
-            return lon, lat
-    except Exception:
-        pass
-    return None, None
+        stem = Path(str(filename)).stem
+        parts = stem.split('_')
+        if len(parts) < 2:
+            return None, None
+        lon = float(parts[0])
+        lat = float(parts[1])
+    except (ValueError, TypeError):
+        return None, None
+
+    # Reject out-of-range values: a name like "img_001" parses numerically but is not
+    # a coordinate pair, and silently treating it as one would place tiles at (1, 0).
+    if not (math.isfinite(lon) and math.isfinite(lat)):
+        return None, None
+    if not (-180.0 <= lon <= 180.0 and -90.0 <= lat <= 90.0):
+        return None, None
+    return lon, lat
 
 
 def find_spatial_clusters(
@@ -36,17 +51,18 @@ def find_spatial_clusters(
     Clusters high-damage satellite tiles using spatial coordinates.
     Converts km to approximate degree epsilon (1 deg ~ 111 km).
     """
+    # Every row of the input is returned regardless of whether it could be clustered:
+    # ungeolocated tiles (arbitrary datasets, filenames without coordinates) simply keep
+    # cluster_id == -1 rather than being dropped from the assessment.
+    df_res = df.copy()
+    df_res['cluster_id'] = -1
+    df_res['is_hotspot'] = False
+
     if lon_col not in df.columns or lat_col not in df.columns:
-        df_res = df.copy()
-        df_res['cluster_id'] = -1
-        df_res['is_hotspot'] = False
         return df_res, {'num_clusters': 0, 'clustered_damage_tiles': 0}
 
-    df_valid = df.dropna(subset=[lon_col, lat_col]).copy()
+    df_valid = df_res.dropna(subset=[lon_col, lat_col])
     if len(df_valid) == 0:
-        df_res = df.copy()
-        df_res['cluster_id'] = -1
-        df_res['is_hotspot'] = False
         return df_res, {'num_clusters': 0, 'clustered_damage_tiles': 0}
 
     # Filter to damage candidates
@@ -54,9 +70,7 @@ def find_spatial_clusters(
     damage_pts = df_valid[damage_mask]
 
     if len(damage_pts) < min_samples:
-        df_valid['cluster_id'] = -1
-        df_valid['is_hotspot'] = False
-        return df_valid, {'num_clusters': 0, 'clustered_damage_tiles': 0}
+        return df_res, {'num_clusters': 0, 'clustered_damage_tiles': 0}
 
     # Approx eps in degrees (1 deg ~ 111 km)
     eps_deg = eps_km / 111.0
@@ -65,15 +79,8 @@ def find_spatial_clusters(
     db = DBSCAN(eps=eps_deg, min_samples=min_samples, metric='euclidean')
     cluster_labels = db.fit_predict(coords)
 
-    damage_pts = damage_pts.copy()
-    damage_pts['cluster_id'] = cluster_labels
-    damage_pts['is_hotspot'] = cluster_labels != -1
-
-    # Merge back
-    df_valid['cluster_id'] = -1
-    df_valid['is_hotspot'] = False
-    df_valid.loc[damage_pts.index, 'cluster_id'] = damage_pts['cluster_id']
-    df_valid.loc[damage_pts.index, 'is_hotspot'] = damage_pts['is_hotspot']
+    df_res.loc[damage_pts.index, 'cluster_id'] = cluster_labels
+    df_res.loc[damage_pts.index, 'is_hotspot'] = cluster_labels != -1
 
     unique_clusters = set(cluster_labels) - {-1}
     cluster_stats = {
@@ -82,7 +89,7 @@ def find_spatial_clusters(
         'unclustered_damage_tiles': int((cluster_labels == -1).sum())
     }
 
-    return df_valid, cluster_stats
+    return df_res, cluster_stats
 
 
 def compute_damage_density_by_region(

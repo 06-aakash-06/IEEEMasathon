@@ -1,0 +1,20 @@
+{
+  "checkpoint_file": "resnet_rso_best.pt",
+  "epoch": 1,
+  "val_metrics": {
+    "loss": 0.10488033224534994,
+    "accuracy": 0.9625396825396826,
+    "precision": 0.9670122525918945,
+    "recall": 0.9771428571428571,
+    "f1": 0.9720511605873994,
+    "roc_auc": 0.9929929705215419,
+    "pr_auc": 0.9957883825504948,
+    "tp": 2052,
+    "fp": 70,
+    "fn": 48,
+    "tn": 980
+  },
+  "config": {
+    "experiment_name": "resnet_rso"
+  }
+}

@@ -27,6 +27,12 @@ def parse_args():
     parser.add_argument("--loss", type=str, default="weighted_bce", choices=["weighted_bce", "focal", "ce"])
     parser.add_argument("--patience", type=int, default=4, help="Early stopping patience")
     parser.add_argument("--output_dir", type=str, default="experiments/results", help="Checkpoint output directory")
+    parser.add_argument("--pretrained", dest="pretrained", action="store_true", default=True,
+                         help="Initialize backbone from ImageNet pretrained weights (default: on)")
+    parser.add_argument("--no-pretrained", dest="pretrained", action="store_false",
+                         help="Train backbone from random initialization")
+    parser.add_argument("--resume", type=str, default=None, help="Path to checkpoint to resume weights from")
+    parser.add_argument("--num_workers", type=int, default=6, help="DataLoader worker processes (0 = main process only)")
     return parser.parse_args()
 
 
@@ -48,12 +54,16 @@ def main():
     loaders = create_dataloaders(
         image_size=args.image_size,
         batch_size=args.batch_size,
-        num_workers=0
+        num_workers=args.num_workers
     )
 
     # 2. Instantiate Model
-    print(f"Instantiating model '{args.model}'...")
-    model = create_model(args.model, num_classes=2)
+    print(f"Instantiating model '{args.model}' (pretrained={args.pretrained})...")
+    model = create_model(args.model, num_classes=2, pretrained=args.pretrained)
+    if args.resume:
+        from src.training.checkpoints import load_checkpoint
+        print(f"Resuming weights from checkpoint: {args.resume}")
+        load_checkpoint(args.resume, model=model, device=device)
     model.to(device)
 
     # 3. Setup Optimizer & Loss

@@ -160,3 +160,52 @@ class GradCAM:
             'predicted_class': pred_name,
             'predicted_idx': pred_idx
         }
+
+    def stability_score(
+        self,
+        image_pil: Image.Image,
+        transform,
+        target_class: int = 1,
+        n_perturbations: int = 3,
+        noise_std: float = 0.03
+    ) -> Dict[str, Any]:
+        """
+        Explanation-stability check: re-derives the Grad-CAM heatmap under several small
+        Gaussian-noise perturbations of the input and reports how consistent the attention
+        map stays. A heatmap that jumps around under imperceptible noise indicates the model
+        is not attending to a robust, real damage cue -- useful signal for the Screen 3
+        uncertainty panel and the active-sensing recommendation.
+
+        Returns:
+            stability: mean pairwise cosine similarity between the base heatmap and each
+                       perturbed heatmap, in [0, 1] (1.0 = perfectly stable)
+            agreement_level: 'STABLE' | 'MODERATE' | 'UNSTABLE'
+        """
+        device = next(self.model.parameters()).device
+        base_tensor = transform(image_pil.convert('RGB')).to(device)
+        base_heatmap, _, _ = self.generate_heatmap(base_tensor, target_class=target_class)
+        base_flat = base_heatmap.flatten()
+        base_norm = np.linalg.norm(base_flat) + 1e-8
+
+        sims = []
+        for _ in range(n_perturbations):
+            noisy_tensor = base_tensor.clone() + torch.randn_like(base_tensor) * noise_std
+            noisy_heatmap, _, _ = self.generate_heatmap(noisy_tensor, target_class=target_class)
+            noisy_flat = noisy_heatmap.flatten()
+            noisy_norm = np.linalg.norm(noisy_flat) + 1e-8
+            cos_sim = float(np.dot(base_flat, noisy_flat) / (base_norm * noisy_norm))
+            sims.append(max(0.0, min(1.0, cos_sim)))
+
+        stability = float(np.mean(sims)) if sims else 1.0
+        if stability >= 0.85:
+            level = "STABLE"
+        elif stability >= 0.60:
+            level = "MODERATE"
+        else:
+            level = "UNSTABLE"
+
+        return {
+            'stability': round(stability, 4),
+            'agreement_level': level,
+            'n_perturbations': n_perturbations,
+        }

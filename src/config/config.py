@@ -96,8 +96,8 @@ class EnsembleConfig:
         "resnet_rso": True,
         "efficientnet": True,
         "remoteclip": True,
-        "vlm": False,
-        "baseline_cnn": True
+        "vlm": True,
+        "baseline_cnn": False
     })
     
     stacker_type: str = "weighted_average"  # 'average', 'weighted_average', 'logistic_regression', 'lightgbm'
@@ -113,6 +113,9 @@ class EnsembleConfig:
     # Calibration
     calibration_method: str = "platt"  # 'temperature', 'platt', 'none'
     temperature: float = 1.0
+
+    # Fitted stacker artifact (see scripts/fit_ensemble.py); falls back to weighted_average if absent
+    stacker_artifact_path: Path = PROJECT_ROOT / "experiments" / "results" / "ensemble_stacker.joblib"
 
 
 @dataclass

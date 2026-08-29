@@ -17,7 +17,7 @@ transformers>=4.30.0
 # Visualization & Explainability
 matplotlib>=3.7.0
 seaborn>=0.12.0
-pytorch-grad-cam>=0.2.1
+grad-cam>=1.5.0
 
 # Streamlit Application & Geospatial
 streamlit>=1.24.0
@@ -27,3 +27,10 @@ streamlit-folium>=0.13.0
 
 # Optional Gradient Boosting Stacker
 lightgbm>=4.0.0
+joblib>=1.3.0
+
+# PDF/report export
+fpdf2>=2.7.0
+
+# Model checkpoint downloads (RemoteCLIP domain weights)
+huggingface_hub>=0.20.0

@@ -3,11 +3,14 @@ src/ensemble/stacker.py - Multi-Model Vision Ensemble Stacking Engine.
 Supports Simple Average, Weighted Average, Logistic Regression, and LightGBM Stacking.
 """
 from typing import Dict, List, Optional, Tuple, Any, Union
+import logging
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
 from src.ensemble.features import compute_model_disagreement, create_feature_matrix
 from src.ensemble.calibration import PlattScaler, TemperatureScaler
+
+logger = logging.getLogger(__name__)
 
 
 class EnsembleStacker:
@@ -68,9 +71,17 @@ class EnsembleStacker:
 
     def _compute_raw_ensemble_probs(self, predictions_dict: Dict[str, Union[float, np.ndarray]]) -> np.ndarray:
         """Computes rule-based or stacked ensemble probabilities."""
-        if self.is_fitted and self.meta_model is not None:
+        if self.is_fitted and self.meta_model is not None and all(m in predictions_dict for m in self.feature_names):
             X, _ = create_feature_matrix(predictions_dict, model_order=self.feature_names)
             return self.meta_model.predict_proba(X)[:, 1]
+        elif self.is_fitted and self.meta_model is not None:
+            # Active ensemble members no longer match what the stacker was fit on
+            # (e.g. a member came online/offline since fitting) -- fall back to weighted
+            # average rather than feeding a shape-mismatched or misaligned row to the meta-model.
+            logger.warning(
+                f"Stacker expects members {self.feature_names} but got {list(predictions_dict.keys())}; "
+                "falling back to weighted average for this prediction."
+            )
 
         # Rule-based Weighted Average or Simple Average
         active_models = [m for m in predictions_dict.keys() if m in self.weights or self.stacker_type == 'average']

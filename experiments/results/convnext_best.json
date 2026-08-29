@@ -1,0 +1,20 @@
+{
+  "checkpoint_file": "convnext_best.pt",
+  "epoch": 7,
+  "val_metrics": {
+    "loss": 0.030241839811458924,
+    "accuracy": 0.9958730158730159,
+    "precision": 0.9980906921241051,
+    "recall": 0.9957142857142857,
+    "f1": 0.996901072705602,
+    "roc_auc": 0.9999260770975057,
+    "pr_auc": 0.9999631513545656,
+    "tp": 2091,
+    "fp": 4,
+    "fn": 9,
+    "tn": 1046
+  },
+  "config": {
+    "experiment_name": "convnext"
+  }
+}
