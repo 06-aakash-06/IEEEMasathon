@@ -1,0 +1,29 @@
+# Post-Disaster Satellite Damage Assessment Dependencies
+
+# Core Scientific & Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+scikit-learn>=1.2.0
+pillow>=9.5.0
+
+# Vision Models & Pretrained Weights
+timm>=0.9.0
+open-clip-torch>=2.20.0
+transformers>=4.30.0
+
+# Visualization & Explainability
+matplotlib>=3.7.0
+seaborn>=0.12.0
+pytorch-grad-cam>=0.2.1
+
+# Streamlit Application & Geospatial
+streamlit>=1.24.0
+plotly>=5.14.0
+folium>=0.14.0
+streamlit-folium>=0.13.0
+
+# Optional Gradient Boosting Stacker
+lightgbm>=4.0.0
