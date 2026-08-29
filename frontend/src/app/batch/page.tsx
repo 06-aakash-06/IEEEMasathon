@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { runBatchAssessment, BatchManifestTotals } from "@/lib/api";
+import { useDataset } from "@/lib/dataset-context";
 
 const ACCEPTED = ".jpg,.jpeg,.png,.bmp,.tif,.tiff,.webp,.zip";
 
@@ -12,11 +14,19 @@ function formatBytes(bytes: number): string {
 }
 
 export default function BatchPage() {
+  const router = useRouter();
+  const { setDatasetId, refreshDatasets } = useDataset();
   const [files, setFiles] = useState<File[]>([]);
   const [incidentName, setIncidentName] = useState("");
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{ totals: BatchManifestTotals | null; filename: string; url: string } | null>(null);
+  const [result, setResult] = useState<{
+    totals: BatchManifestTotals | null;
+    filename: string;
+    url: string;
+    datasetId: string | null;
+    datasetName: string | null;
+  } | null>(null);
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -50,17 +60,27 @@ export default function BatchPage() {
       const res = await runBatchAssessment({
         files,
         incidentName: incidentName.trim() || undefined,
+        datasetName: incidentName.trim() || undefined,
       });
       setResult({
         totals: res.totals,
         filename: res.filename,
         url: URL.createObjectURL(res.blob),
+        datasetId: res.datasetId,
+        datasetName: res.datasetName,
       });
+      if (res.datasetId) await refreshDatasets();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Batch assessment failed");
     } finally {
       setRunning(false);
     }
+  };
+
+  const viewInDashboard = () => {
+    if (!result?.datasetId) return;
+    setDatasetId(result.datasetId);
+    router.push("/");
   };
 
   const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
@@ -71,7 +91,8 @@ export default function BatchPage() {
         <h1>Batch Assessment</h1>
         <p className="text-muted mt-1">
           Assess any set of images — from this dataset or any other. Upload individual files or a zip;
-          results come back as one archive of per-zone reports and explainability artifacts.
+          results come back as one archive of per-zone reports and explainability artifacts, and are also
+          saved as a browsable dataset you can switch to from the sidebar.
         </p>
       </header>
 
@@ -175,8 +196,18 @@ export default function BatchPage() {
             The archive contains a per-zone PDF report, per-tile original / Grad-CAM / reconstruction-diff
             images grouped by zone, zone and tile summary tables, and a top-level manifest.
           </p>
+          {result.datasetId && (
+            <p className="text-muted mb-2" style={{ maxWidth: 720 }}>
+              Also saved as dataset <span className="font-medium">{result.datasetName || result.datasetId}</span> —
+              browse it in the Dashboard, Zones, Tile Analysis, and Review Queue exactly like Harvey, via the
+              dataset picker in the sidebar.
+            </p>
+          )}
           <div className="flex gap-1">
             <a className="btn btn-primary" href={result.url} download={result.filename}>Download archive</a>
+            {result.datasetId && (
+              <button className="btn btn-primary" onClick={viewInDashboard}>View in Dashboard</button>
+            )}
             <button className="btn btn-ghost" onClick={reset}>Start another batch</button>
           </div>
         </section>

@@ -1,5 +1,39 @@
 export const API_BASE = "http://localhost:8000";
 
+// --- Active dataset -----------------------------------------------------
+// Every read endpoint (zones, tiles, images, report, ...) accepts a dataset_id query
+// param and defaults to "harvey" server-side. The frontend keeps track of whichever
+// dataset the user has selected (persisted so it survives a page reload) and stamps it
+// onto every request automatically.
+const DATASET_STORAGE_KEY = "activeDatasetId";
+export const HARVEY_DATASET_ID = "harvey";
+
+let activeDatasetId: string =
+  typeof window !== "undefined"
+    ? window.localStorage.getItem(DATASET_STORAGE_KEY) || HARVEY_DATASET_ID
+    : HARVEY_DATASET_ID;
+
+export function getActiveDatasetId(): string {
+  return activeDatasetId;
+}
+
+export function setActiveDatasetId(id: string): void {
+  activeDatasetId = id;
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem(DATASET_STORAGE_KEY, id);
+  }
+}
+
+export interface DatasetInfo {
+  id: string;
+  name: string;
+  source: string;
+  created_at: string;
+  tile_count: number;
+  zone_count: number;
+  available: boolean;
+}
+
 export interface ModelPredictions {
   [model: string]: number;
 }
@@ -223,7 +257,11 @@ export interface BatchManifestTotals {
 }
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, init);
+  const url = new URL(path, API_BASE);
+  if (!url.searchParams.has("dataset_id")) {
+    url.searchParams.set("dataset_id", activeDatasetId);
+  }
+  const res = await fetch(url.toString(), init);
   if (!res.ok) {
     let detail = res.statusText;
     try {
@@ -238,7 +276,28 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export function imageUrl(filename: string): string {
-  return `${API_BASE}/api/images/${encodeURIComponent(filename)}`;
+  return `${API_BASE}/api/images/${encodeURIComponent(filename)}?dataset_id=${encodeURIComponent(activeDatasetId)}`;
+}
+
+export function getDatasets(): Promise<DatasetInfo[]> {
+  return apiFetch("/api/datasets");
+}
+
+export function deleteDataset(datasetId: string): Promise<{ deleted: string }> {
+  return apiFetch(`/api/datasets/${encodeURIComponent(datasetId)}`, { method: "DELETE" });
+}
+
+export interface DashboardMetrics {
+  error?: string;
+  n_scanned: number;
+  n_flagged: number;
+  n_review: number;
+  avg_conf: number;
+  avg_survivor_priority: number;
+}
+
+export function getDashboardMetrics(): Promise<DashboardMetrics> {
+  return apiFetch("/api/dashboard/metrics");
 }
 
 export function getZones(): Promise<ZoneSummary[]> {
@@ -290,6 +349,9 @@ export async function assessTile(opts: {
   form.set("threshold", String(opts.threshold ?? 0.5));
   if (opts.zoneId !== undefined && opts.zoneId !== null) form.set("zone_id", String(opts.zoneId));
   if (opts.file) form.set("file", opts.file);
+  // /api/tiles/assess takes dataset_id as a form field (it's a POST with multipart body),
+  // not a query param, so it needs to be set explicitly here.
+  form.set("dataset_id", activeDatasetId);
   return apiFetch("/api/tiles/assess", { method: "POST", body: form });
 }
 
@@ -337,22 +399,43 @@ export function getModelAudit(refresh = false): Promise<ModelAuditResponse> {
 }
 
 export function zoneReportUrl(zoneId: number): string {
-  return `${API_BASE}/api/zones/${zoneId}/report.pdf`;
+  return `${API_BASE}/api/zones/${zoneId}/report.pdf?dataset_id=${encodeURIComponent(activeDatasetId)}`;
+}
+
+export function reportCsvUrl(): string {
+  return `${API_BASE}/api/report/csv?dataset_id=${encodeURIComponent(activeDatasetId)}`;
+}
+
+export function reportPdfUrl(): string {
+  return `${API_BASE}/api/report/pdf?dataset_id=${encodeURIComponent(activeDatasetId)}`;
 }
 
 /**
  * Uploads images and/or zip archives for full batch assessment. Resolves to the finished
- * zip as a Blob plus whatever summary the server reported in its manifest header.
+ * zip as a Blob plus whatever summary the server reported in its manifest header. Unless
+ * `saveAsDataset` is explicitly false, the server also persists the results as a new
+ * dataset (id/name returned here) that the rest of the site can browse via the dataset
+ * switcher — the same Dashboard/Zones/Tile/Review pages Harvey uses.
  */
 export async function runBatchAssessment(opts: {
   files: File[];
   threshold?: number;
   incidentName?: string;
-}): Promise<{ blob: Blob; filename: string; totals: BatchManifestTotals | null }> {
+  datasetName?: string;
+  saveAsDataset?: boolean;
+}): Promise<{
+  blob: Blob;
+  filename: string;
+  totals: BatchManifestTotals | null;
+  datasetId: string | null;
+  datasetName: string | null;
+}> {
   const form = new FormData();
   opts.files.forEach((f) => form.append("files", f));
   form.set("threshold", String(opts.threshold ?? 0.5));
   if (opts.incidentName) form.set("incident_name", opts.incidentName);
+  if (opts.datasetName) form.set("dataset_name", opts.datasetName);
+  form.set("save_as_dataset", String(opts.saveAsDataset ?? true));
 
   const res = await fetch(`${API_BASE}/api/batch/assess`, { method: "POST", body: form });
   if (!res.ok) {
@@ -375,9 +458,22 @@ export async function runBatchAssessment(opts: {
     // header absent or malformed; the zip itself is still valid
   }
 
+  const datasetId = res.headers.get("X-Dataset-Id");
+  const rawDatasetName = res.headers.get("X-Dataset-Name");
+  let datasetName: string | null = null;
+  if (rawDatasetName) {
+    try {
+      datasetName = decodeURIComponent(rawDatasetName);
+    } catch {
+      datasetName = rawDatasetName;
+    }
+  }
+
   return {
     blob: await res.blob(),
     filename: match ? match[1].trim() : "damage_assessment_batch.zip",
     totals,
+    datasetId,
+    datasetName,
   };
 }

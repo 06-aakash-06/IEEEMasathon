@@ -1,17 +1,23 @@
+from dotenv import load_dotenv
+from pathlib import Path
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 from typing import List, Optional
 import pandas as pd
-from pathlib import Path
 from datetime import datetime
 import math
 import io
 import os
 import json
 import base64
+import shutil
 import tempfile
+from urllib.parse import quote
 from PIL import Image
 
 from src.config.config import PROJECT_ROOT, get_default_config
@@ -34,6 +40,7 @@ from src.intelligence.llm_narrative import (
 from src.intelligence.zone_report import build_zone_pdf, ZoneTileArtifacts
 from src.intelligence.batch_export import build_batch_export
 from src.inference.ingest import geographic_footprint, extract_zip_images
+from src.intelligence import datasets as ds
 
 app = FastAPI(title="Disaster Intelligence API")
 
@@ -46,8 +53,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-BATCH_CSV = PROJECT_ROOT / "outputs" / "predictions" / "batch_assessment.csv"
-ZONES_CSV = PROJECT_ROOT / "outputs" / "predictions" / "zones.csv"
+def _dataset_csvs(dataset_id: str):
+    """Resolves a dataset_id (from the frontend's dataset switcher) to its two CSV paths."""
+    try:
+        return ds.dataset_csv_paths(dataset_id)
+    except KeyError:
+        raise HTTPException(status_code=404, detail=f"Unknown dataset '{dataset_id}'")
+
 
 # Global pipeline instance (lazy loaded)
 pipeline = None
@@ -117,11 +129,24 @@ def get_status():
         "model_status": p.model_status
     }
 
+@app.get("/api/datasets")
+def get_datasets():
+    return ds.list_datasets()
+
+@app.delete("/api/datasets/{dataset_id}")
+def delete_dataset(dataset_id: str):
+    try:
+        ds.delete_dataset(dataset_id)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {"deleted": dataset_id}
+
 @app.get("/api/dashboard/metrics")
-def get_metrics():
-    if not BATCH_CSV.exists():
+def get_metrics(dataset_id: str = ds.HARVEY_ID):
+    batch_csv, _ = _dataset_csvs(dataset_id)
+    if not batch_csv.exists():
         return {"error": "No batch data found"}
-    df = pd.read_csv(BATCH_CSV)
+    df = pd.read_csv(batch_csv)
     n_scanned = len(df)
     n_flagged = int((df["prediction"] == "damage").sum())
     n_review = int((df["escalation_bucket"] == "needs_review").sum())
@@ -138,16 +163,17 @@ def get_metrics():
         "avg_survivor_priority": avg_survivor_priority,
     }
 
-def _zones_with_survivor_priority() -> pd.DataFrame:
+def _zones_with_survivor_priority(dataset_id: str) -> pd.DataFrame:
     """Zone aggregates enriched with per-zone survivor-priority / reliability means,
     computed live from the tile-level batch corpus (zones.csv itself only has DBSCAN
     aggregate columns from build_zones())."""
-    zones_df = pd.read_csv(ZONES_CSV)
-    if not BATCH_CSV.exists():
+    batch_csv, zones_csv = _dataset_csvs(dataset_id)
+    zones_df = pd.read_csv(zones_csv)
+    if not batch_csv.exists():
         zones_df["avg_survivor_priority"] = None
         zones_df["avg_reliability_score"] = None
         return zones_df
-    batch_df = pd.read_csv(BATCH_CSV)
+    batch_df = pd.read_csv(batch_csv)
     if "survivor_priority_score" not in batch_df.columns:
         zones_df["avg_survivor_priority"] = None
         zones_df["avg_reliability_score"] = None
@@ -160,26 +186,29 @@ def _zones_with_survivor_priority() -> pd.DataFrame:
     return zones_df
 
 @app.get("/api/zones")
-def get_zones():
-    if not ZONES_CSV.exists():
+def get_zones(dataset_id: str = ds.HARVEY_ID):
+    _, zones_csv = _dataset_csvs(dataset_id)
+    if not zones_csv.exists():
         return []
-    return df_to_dict(_zones_with_survivor_priority())
+    return df_to_dict(_zones_with_survivor_priority(dataset_id))
 
 @app.get("/api/zones/{zone_id}")
-def get_zone(zone_id: int):
-    if not ZONES_CSV.exists():
+def get_zone(zone_id: int, dataset_id: str = ds.HARVEY_ID):
+    _, zones_csv = _dataset_csvs(dataset_id)
+    if not zones_csv.exists():
         raise HTTPException(status_code=404, detail="Zone data not found")
-    df = _zones_with_survivor_priority()
+    df = _zones_with_survivor_priority(dataset_id)
     zone_df = df[df["zone_id"] == zone_id]
     if zone_df.empty:
         raise HTTPException(status_code=404, detail="Zone not found")
     return df_to_dict(zone_df)[0]
 
 @app.get("/api/zones/{zone_id}/shelter")
-def get_zone_shelter(zone_id: int):
-    if not ZONES_CSV.exists():
+def get_zone_shelter(zone_id: int, dataset_id: str = ds.HARVEY_ID):
+    _, zones_csv = _dataset_csvs(dataset_id)
+    if not zones_csv.exists():
         raise HTTPException(status_code=404, detail="Zone data not found")
-    df = pd.read_csv(ZONES_CSV)
+    df = pd.read_csv(zones_csv)
     zone_df = df[df["zone_id"] == zone_id]
     if zone_df.empty:
         raise HTTPException(status_code=404, detail="Zone not found")
@@ -191,20 +220,23 @@ def get_storm_track():
     return HARVEY_TRACK
 
 @app.get("/api/model-audit")
-def get_model_audit(refresh: bool = False):
+def get_model_audit(refresh: bool = False, dataset_id: str = ds.HARVEY_ID):
     p = get_pipeline_instance()
     if p is None:
         raise HTTPException(status_code=503, detail="Pipeline failed to initialize")
-    if not BATCH_CSV.exists():
+    batch_csv, _ = _dataset_csvs(dataset_id)
+    if not batch_csv.exists():
         raise HTTPException(status_code=404, detail="No batch data found")
-    batch_df = pd.read_csv(BATCH_CSV)
-    return load_or_run_model_audit(p, batch_df, refresh=refresh)
+    batch_df = pd.read_csv(batch_csv)
+    cache_path = ds.dataset_audit_cache_path(dataset_id)
+    return load_or_run_model_audit(p, batch_df, refresh=refresh, cache_path=cache_path)
 
 @app.get("/api/tiles")
-def get_tiles(zone_id: int = None, escalation_bucket: str = None):
-    if not BATCH_CSV.exists():
+def get_tiles(zone_id: int = None, escalation_bucket: str = None, dataset_id: str = ds.HARVEY_ID):
+    batch_csv, _ = _dataset_csvs(dataset_id)
+    if not batch_csv.exists():
         return []
-    df = pd.read_csv(BATCH_CSV)
+    df = pd.read_csv(batch_csv)
     if zone_id is not None:
         df = df[df["zone_id"] == zone_id]
     if escalation_bucket is not None:
@@ -212,19 +244,21 @@ def get_tiles(zone_id: int = None, escalation_bucket: str = None):
     return df_to_dict(df)
 
 @app.get("/api/tiles/{filename}")
-def get_tile(filename: str):
-    if not BATCH_CSV.exists():
+def get_tile(filename: str, dataset_id: str = ds.HARVEY_ID):
+    batch_csv, _ = _dataset_csvs(dataset_id)
+    if not batch_csv.exists():
         raise HTTPException(status_code=404, detail="Data not found")
-    df = pd.read_csv(BATCH_CSV)
+    df = pd.read_csv(batch_csv)
     tile_df = df[df["filename"] == filename]
     if tile_df.empty:
         raise HTTPException(status_code=404, detail="Tile not found")
     return df_to_dict(tile_df)[0]
 
 @app.get("/api/images/{filename}")
-def get_image(filename: str):
-    if BATCH_CSV.exists():
-        df = pd.read_csv(BATCH_CSV)
+def get_image(filename: str, dataset_id: str = ds.HARVEY_ID):
+    batch_csv, _ = _dataset_csvs(dataset_id)
+    if batch_csv.exists():
+        df = pd.read_csv(batch_csv)
         row_df = df[df["filename"] == filename]
         if not row_df.empty:
             image_path = PROJECT_ROOT / row_df.iloc[0]["filepath"]
@@ -248,6 +282,7 @@ async def assess_tile(
     threshold: float = Form(0.50),
     zone_id: Optional[int] = Form(None),
     file: Optional[UploadFile] = File(None),
+    dataset_id: str = Form(ds.HARVEY_ID),
 ):
     p = get_pipeline_instance()
     if p is None:
@@ -262,9 +297,10 @@ async def assess_tile(
         image = Image.open(io.BytesIO(contents)).convert("RGB")
         fname = filename or file.filename
     elif filename is not None:
-        if not BATCH_CSV.exists():
+        batch_csv, _ = _dataset_csvs(dataset_id)
+        if not batch_csv.exists():
             raise HTTPException(status_code=404, detail="No batch data found")
-        df = pd.read_csv(BATCH_CSV)
+        df = pd.read_csv(batch_csv)
         row_df = df[df["filename"] == filename]
         if row_df.empty:
             raise HTTPException(status_code=404, detail="Tile not found in batch")
@@ -422,11 +458,12 @@ def get_model_status():
 
 
 @app.get("/api/report")
-def get_report(low_bandwidth: bool = False):
-    if not BATCH_CSV.exists():
+def get_report(low_bandwidth: bool = False, dataset_id: str = ds.HARVEY_ID):
+    batch_csv, zones_csv = _dataset_csvs(dataset_id)
+    if not batch_csv.exists():
         raise HTTPException(status_code=404, detail="No batch data found")
-    batch_df = pd.read_csv(BATCH_CSV)
-    zones_df = pd.read_csv(ZONES_CSV) if ZONES_CSV.exists() else pd.DataFrame()
+    batch_df = pd.read_csv(batch_csv)
+    zones_df = pd.read_csv(zones_csv) if zones_csv.exists() else pd.DataFrame()
 
     if low_bandwidth:
         digests = generate_sms_digest(zones_df) if not zones_df.empty else []
@@ -456,11 +493,12 @@ def get_report(low_bandwidth: bool = False):
 
 
 @app.get("/api/report/pdf")
-def get_report_pdf():
-    if not BATCH_CSV.exists():
+def get_report_pdf(dataset_id: str = ds.HARVEY_ID):
+    batch_csv, zones_csv = _dataset_csvs(dataset_id)
+    if not batch_csv.exists():
         raise HTTPException(status_code=404, detail="No batch data found")
-    batch_df = pd.read_csv(BATCH_CSV)
-    zones_df = pd.read_csv(ZONES_CSV) if ZONES_CSV.exists() else pd.DataFrame()
+    batch_df = pd.read_csv(batch_csv)
+    zones_df = pd.read_csv(zones_csv) if zones_csv.exists() else pd.DataFrame()
     report_text = generate_situation_report(_build_report_data(batch_df, zones_df))
     try:
         pdf_bytes = report_to_pdf_bytes(report_text)
@@ -473,11 +511,12 @@ def get_report_pdf():
 
 
 @app.get("/api/report/csv")
-def get_report_csv():
-    if not BATCH_CSV.exists():
+def get_report_csv(dataset_id: str = ds.HARVEY_ID):
+    batch_csv, _ = _dataset_csvs(dataset_id)
+    if not batch_csv.exists():
         raise HTTPException(status_code=404, detail="No batch data found")
     return Response(
-        content=BATCH_CSV.read_bytes(), media_type="text/csv",
+        content=batch_csv.read_bytes(), media_type="text/csv",
         headers={"Content-Disposition": "attachment; filename=damage_assessment_export.csv"},
     )
 
@@ -489,19 +528,20 @@ def get_report_csv():
 MAX_ARTIFACT_TILES_PER_ZONE = 4
 
 
-def _zone_row_and_tiles(zone_id: int):
+def _zone_row_and_tiles(zone_id: int, dataset_id: str = ds.HARVEY_ID):
     """Loads one zone's aggregate row plus its tile rows from the precomputed corpus."""
-    if not ZONES_CSV.exists():
+    batch_csv, zones_csv = _dataset_csvs(dataset_id)
+    if not zones_csv.exists():
         raise HTTPException(status_code=404, detail="Zone data not found")
-    zones_df = _zones_with_survivor_priority()
+    zones_df = _zones_with_survivor_priority(dataset_id)
     match = zones_df[zones_df["zone_id"] == zone_id]
     if match.empty:
         raise HTTPException(status_code=404, detail="Zone not found")
     zone = {k: (None if (isinstance(v, float) and math.isnan(v)) else v) for k, v in match.iloc[0].items()}
 
     tiles = pd.DataFrame()
-    if BATCH_CSV.exists():
-        batch_df = pd.read_csv(BATCH_CSV)
+    if batch_csv.exists():
+        batch_df = pd.read_csv(batch_csv)
         tiles = batch_df[batch_df["zone_id"] == zone_id]
     return zone, tiles
 
@@ -540,9 +580,9 @@ def _zone_tile_artifacts(pipeline, tiles: pd.DataFrame, limit: int = MAX_ARTIFAC
 
 
 @app.get("/api/zones/{zone_id}/report.pdf")
-def get_zone_report_pdf(zone_id: int, include_imagery: bool = True):
+def get_zone_report_pdf(zone_id: int, include_imagery: bool = True, dataset_id: str = ds.HARVEY_ID):
     """Standalone per-zone PDF. Same builder the batch zip uses."""
-    zone, tiles = _zone_row_and_tiles(zone_id)
+    zone, tiles = _zone_row_and_tiles(zone_id, dataset_id)
 
     narrative, reason = None, None
     if llm_is_configured():
@@ -590,10 +630,15 @@ async def batch_assess(
     files: List[UploadFile] = File(...),
     threshold: float = Form(0.50),
     incident_name: Optional[str] = Form(None),
+    dataset_name: Optional[str] = Form(None),
+    save_as_dataset: bool = Form(True),
 ):
     """
     Accepts multiple images and/or zip archives from ANY dataset, runs the full pipeline
-    over all of them, clusters into zones, and returns a single zip export.
+    over all of them, clusters into zones, and returns a single zip export. When
+    save_as_dataset is true (the default), the results are also persisted under
+    outputs/datasets/<id>/ and registered so the rest of the site (Dashboard, Zones, Tile
+    Analysis, Review Queue) can browse this batch exactly like the built-in Harvey corpus.
     """
     p = get_pipeline_instance()
     if p is None:
@@ -641,12 +686,51 @@ async def batch_assess(
             raise HTTPException(status_code=500, detail=f"Batch assessment failed: {e}")
 
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+        extra_headers = {}
+        if save_as_dataset:
+            # Persist a browsable copy of this batch before the temp workspace below is
+            # deleted, so /api/zones, /api/tiles, /api/images etc. can serve it by dataset_id.
+            label = dataset_name or incident_name or f"Batch {stamp}"
+            dataset_id = ds.new_dataset_id(dataset_name or incident_name)
+            images_dir = ds.dataset_dir(dataset_id) / "images"
+            images_dir.mkdir(parents=True, exist_ok=True)
+
+            tiles_df = result.tiles_df.copy()
+            persisted_paths = []
+            for _, row in tiles_df.iterrows():
+                src = Path(row["filepath"])
+                rel_path = row["filepath"]
+                try:
+                    if src.exists():
+                        dest = images_dir / row["filename"]
+                        shutil.copy2(src, dest)
+                        rel_path = str((Path("outputs") / "datasets" / dataset_id / "images" / row["filename"]))
+                except Exception as e:
+                    print(f"Could not persist image '{row['filename']}' for dataset '{dataset_id}': {e}")
+                persisted_paths.append(rel_path)
+            tiles_df["filepath"] = persisted_paths
+
+            batch_csv_rel = f"outputs/datasets/{dataset_id}/tiles.csv"
+            zones_csv_rel = f"outputs/datasets/{dataset_id}/zones.csv"
+            tiles_df.to_csv(PROJECT_ROOT / batch_csv_rel, index=False)
+            result.zones_df.to_csv(PROJECT_ROOT / zones_csv_rel, index=False)
+            ds.register_dataset(dataset_id, label, batch_csv_rel, zones_csv_rel)
+
+            extra_headers = {
+                "X-Dataset-Id": dataset_id,
+                "X-Dataset-Name": quote(label),
+            }
+
         return Response(
             content=result.zip_bytes,
             media_type="application/zip",
             headers={
                 "Content-Disposition": f"attachment; filename=damage_assessment_batch_{stamp}.zip",
                 "X-Manifest-Summary": json.dumps(result.manifest["totals"]),
-                "Access-Control-Expose-Headers": "X-Manifest-Summary, Content-Disposition",
+                "Access-Control-Expose-Headers": (
+                    "X-Manifest-Summary, Content-Disposition, X-Dataset-Id, X-Dataset-Name"
+                ),
+                **extra_headers,
             },
         )

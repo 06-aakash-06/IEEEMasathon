@@ -10,7 +10,7 @@ Provider: Google Gemini, called over the REST API with `requests` (no SDK depend
 
 Configuration (environment):
     SITUATION_REPORT_API_KEY    required to enable narratives; absent -> feature simply off
-    SITUATION_REPORT_MODEL      optional, defaults to "gemini-2.0-flash"
+    SITUATION_REPORT_MODEL      optional, defaults to "gemini-flash-lite-latest"
 
 Guarantees for every caller:
   * The LLM writes prose ONLY. Every number it is given is already final; it never
@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 
 API_KEY_ENV = "SITUATION_REPORT_API_KEY"
 MODEL_ENV = "SITUATION_REPORT_MODEL"
-DEFAULT_MODEL = "gemini-2.0-flash"
+DEFAULT_MODEL = "gemini-flash-lite-latest"
 API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
 REQUEST_TIMEOUT_S = 30
 

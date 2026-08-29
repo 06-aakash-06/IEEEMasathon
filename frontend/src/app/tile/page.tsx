@@ -6,6 +6,7 @@ import {
   getTiles, assessTile, postAuditEvent, imageUrl,
   Tile, AssessmentResult,
 } from "@/lib/api";
+import { useDataset } from "@/lib/dataset-context";
 import Select from "@/components/Select";
 
 function priorityDotClass(priority?: string) {
@@ -30,6 +31,7 @@ function TileContent() {
   const searchParams = useSearchParams();
   const initialFilename = searchParams.get("filename");
   const initialZone = searchParams.get("zone");
+  const { datasetId } = useDataset();
 
   const [batchTiles, setBatchTiles] = useState<Tile[]>([]);
   const [mode, setMode] = useState<"batch" | "upload">("batch");
@@ -46,8 +48,8 @@ function TileContent() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    getTiles().then(setBatchTiles).catch(() => {});
-  }, []);
+    getTiles().then(setBatchTiles).catch(() => setBatchTiles([]));
+  }, [datasetId]);
 
   const previewImage = mode === "batch" && filename ? imageUrl(filename) : uploadPreview;
 

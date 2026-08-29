@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API_BASE, getReport, ReportResponse } from "@/lib/api";
+import { getReport, reportCsvUrl, reportPdfUrl, ReportResponse } from "@/lib/api";
+import { useDataset } from "@/lib/dataset-context";
 
 function renderMarkdown(text: string) {
   // The report text is generated server-side with emoji markers; strip them for this UI.
@@ -76,18 +77,22 @@ function renderMarkdown(text: string) {
 }
 
 export default function ReportPage() {
+  const { datasetId } = useDataset();
   const [lowBandwidth, setLowBandwidth] = useState(false);
-  const [state, setState] = useState<{ key: boolean; data: ReportResponse | null; error: string | null } | null>(null);
+  const [state, setState] = useState<{ key: string; data: ReportResponse | null; error: string | null } | null>(null);
+
+  const stateKey = `${datasetId}:${lowBandwidth}`;
 
   useEffect(() => {
     let active = true;
     getReport(lowBandwidth)
-      .then((d) => { if (active) setState({ key: lowBandwidth, data: d, error: null }); })
-      .catch((e) => { if (active) setState({ key: lowBandwidth, data: null, error: e.message || "Failed to load report" }); });
+      .then((d) => { if (active) setState({ key: stateKey, data: d, error: null }); })
+      .catch((e) => { if (active) setState({ key: stateKey, data: null, error: e.message || "Failed to load report" }); });
     return () => { active = false; };
-  }, [lowBandwidth]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateKey]);
 
-  const loading = !state || state.key !== lowBandwidth;
+  const loading = !state || state.key !== stateKey;
   const data = loading ? null : state.data;
   const error = loading ? null : state.error;
 
@@ -157,8 +162,8 @@ export default function ReportPage() {
 
           <section className="section">
             <div className="flex gap-1">
-              <a className="btn btn-ghost" href={`${API_BASE}/api/report/csv`}>Download CSV</a>
-              <a className="btn btn-ghost" href={`${API_BASE}/api/report/pdf`}>Download PDF</a>
+              <a className="btn btn-ghost" href={reportCsvUrl()}>Download CSV</a>
+              <a className="btn btn-ghost" href={reportPdfUrl()}>Download PDF</a>
             </div>
           </section>
         </>

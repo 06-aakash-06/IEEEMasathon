@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { API_BASE, getModelStatus, getAudit, getModelAudit, ModelStatus, AuditRecord, ModelAuditResponse } from "@/lib/api";
+import { useDataset } from "@/lib/dataset-context";
 import Select from "@/components/Select";
 
 const ACTIVE_STATES = new Set(["fine_tuned", "frozen_head_fitted", "zero_shot"]);
@@ -15,6 +16,7 @@ function stateDotClass(state: string) {
 }
 
 export default function NotesPage() {
+  const { datasetId } = useDataset();
   const [status, setStatus] = useState<ModelStatus | null>(null);
   const [statusError, setStatusError] = useState<string | null>(null);
   const [audit, setAudit] = useState<AuditRecord[]>([]);
@@ -32,11 +34,21 @@ export default function NotesPage() {
       setAudit(a);
       setLoading(false);
     });
-    getModelAudit()
-      .then(setModelAudit)
-      .catch((e) => setModelAudit({ has_data: false, reason: e.message }))
-      .finally(() => setModelAuditLoading(false));
   }, []);
+
+  useEffect(() => {
+    async function fetchModelAudit() {
+      setModelAuditLoading(true);
+      try {
+        setModelAudit(await getModelAudit());
+      } catch (e) {
+        setModelAudit({ has_data: false, reason: e instanceof Error ? e.message : "Model audit failed" });
+      } finally {
+        setModelAuditLoading(false);
+      }
+    }
+    fetchModelAudit();
+  }, [datasetId]);
 
   const runModelAuditRefresh = () => {
     setModelAuditLoading(true);

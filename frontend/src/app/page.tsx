@@ -4,44 +4,42 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import type { Zone, StormWaypoint } from "@/components/MapComponent";
-import { getStormTrack } from "@/lib/api";
+import { getStormTrack, getDashboardMetrics, getZones, DashboardMetrics } from "@/lib/api";
+import { useDataset } from "@/lib/dataset-context";
 
 const MapComponent = dynamic(() => import("@/components/MapComponent"), { ssr: false });
 
-interface DashboardMetrics {
-  n_scanned: number;
-  n_flagged: number;
-  n_review: number;
-  avg_conf: number;
-  avg_survivor_priority: number;
-}
-
 export default function Dashboard() {
   const router = useRouter();
+  const { datasetId, activeDataset } = useDataset();
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [zones, setZones] = useState<Zone[]>([]);
   const [stormTrack, setStormTrack] = useState<StormWaypoint[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     async function fetchData() {
+      setLoading(true);
       try {
         const [metricsRes, zonesRes, track] = await Promise.all([
-          fetch("http://localhost:8000/api/dashboard/metrics"),
-          fetch("http://localhost:8000/api/zones"),
+          getDashboardMetrics().catch(() => null),
+          getZones().catch(() => []),
           getStormTrack().catch(() => []),
         ]);
-        if (metricsRes.ok) setMetrics(await metricsRes.json());
-        if (zonesRes.ok) setZones(await zonesRes.json());
+        if (!active) return;
+        setMetrics(metricsRes);
+        setZones(zonesRes);
         setStormTrack(track);
       } catch (e) {
         console.error("Failed to fetch dashboard data", e);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     }
     fetchData();
-  }, []);
+    return () => { active = false; };
+  }, [datasetId]);
 
   if (loading) {
     return <div className="text-muted">Loading dashboard…</div>;
@@ -52,9 +50,16 @@ export default function Dashboard() {
       <header className="page-header">
         <h1>Damage Assessment</h1>
         <p className="text-muted mt-1">
-          Satellite triage of {metrics?.n_scanned?.toLocaleString() || 0} tiles across the Texas Gulf Coast.
+          Satellite triage of {metrics?.n_scanned?.toLocaleString() || 0} tiles
+          {activeDataset ? ` in ${activeDataset.name}` : ""}.
         </p>
       </header>
+
+      {metrics?.error && (
+        <div className="panel text-muted mb-3">
+          No batch data found for this dataset yet.
+        </div>
+      )}
 
       <section className="section">
         <div className="grid grid-4">

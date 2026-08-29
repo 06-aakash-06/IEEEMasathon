@@ -34,3 +34,6 @@ fpdf2>=2.7.0
 
 # Model checkpoint downloads (RemoteCLIP domain weights)
 huggingface_hub>=0.20.0
+
+# Loads .env for API keys (e.g. SITUATION_REPORT_API_KEY)
+python-dotenv>=1.0.0

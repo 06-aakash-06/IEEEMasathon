@@ -6,6 +6,7 @@ import {
   getZones, getZone, getTiles, getStormContext, getZoneShelter,
   imageUrl, tileKey, zoneReportUrl, ZoneSummary, Tile, StormContext, ShelterResponse,
 } from "@/lib/api";
+import { useDataset } from "@/lib/dataset-context";
 import Select from "@/components/Select";
 
 function escalationDotClass(bucket?: string) {
@@ -25,6 +26,7 @@ function ZoneContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const idParam = searchParams.get("id");
+  const { datasetId } = useDataset();
 
   const [allZones, setAllZones] = useState<ZoneSummary[]>([]);
   const [fetched, setFetched] = useState<{ id: string; zone: ZoneSummary | null; tiles: Tile[]; error: string | null } | null>(null);
@@ -33,8 +35,8 @@ function ZoneContent() {
   const [showState, setShowState] = useState<{ id: string; n: number }>({ id: "", n: 30 });
 
   useEffect(() => {
-    getZones().then(setAllZones).catch(() => {});
-  }, []);
+    getZones().then(setAllZones).catch(() => setAllZones([]));
+  }, [datasetId]);
 
   useEffect(() => {
     if (!idParam) return;
@@ -56,7 +58,7 @@ function ZoneContent() {
       })
       .catch((e) => { if (active) setFetched({ id: idParam, zone: null, tiles: [], error: e.message || "Failed to load zone" }); });
     return () => { active = false; };
-  }, [idParam]);
+  }, [idParam, datasetId]);
 
   const loading = !!idParam && fetched?.id !== idParam;
   const zone = !loading && fetched ? fetched.zone : null;

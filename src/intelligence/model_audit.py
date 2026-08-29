@@ -124,15 +124,17 @@ def run_model_audit(pipeline, batch_df: pd.DataFrame, sample_size: int = 40, see
     return result
 
 
-def load_or_run_model_audit(pipeline, batch_df: pd.DataFrame, refresh: bool = False) -> Dict[str, Any]:
-    if not refresh and AUDIT_CACHE_PATH.exists():
+def load_or_run_model_audit(
+    pipeline, batch_df: pd.DataFrame, refresh: bool = False, cache_path: Path = AUDIT_CACHE_PATH
+) -> Dict[str, Any]:
+    if not refresh and cache_path.exists():
         try:
-            return json.loads(AUDIT_CACHE_PATH.read_text())
+            return json.loads(cache_path.read_text())
         except Exception:
             pass
 
     result = run_model_audit(pipeline, batch_df)
     if result.get("has_data"):
-        AUDIT_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        AUDIT_CACHE_PATH.write_text(json.dumps(result, indent=2))
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(result, indent=2))
     return result

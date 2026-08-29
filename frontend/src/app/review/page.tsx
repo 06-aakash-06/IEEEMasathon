@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getTiles, getZones, postAuditEvent, imageUrl, Tile, ZoneSummary } from "@/lib/api";
+import { useDataset } from "@/lib/dataset-context";
 import Select from "@/components/Select";
 
 export default function ReviewPage() {
   const router = useRouter();
+  const { datasetId } = useDataset();
   const [queue, setQueue] = useState<Tile[]>([]);
   const [zones, setZones] = useState<ZoneSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -15,17 +17,23 @@ export default function ReviewPage() {
   const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([getTiles({ escalation_bucket: "needs_review" }), getZones()])
-      .then(([tiles, zs]) => {
+    async function fetchQueue() {
+      setLoading(true);
+      setSelectedIdx(null);
+      try {
+        const [tiles, zs] = await Promise.all([getTiles({ escalation_bucket: "needs_review" }), getZones()]);
         const sorted = [...tiles].sort(
           (a, b) => (Number(b.survivor_priority_score) || 0) - (Number(a.survivor_priority_score) || 0)
         );
         setQueue(sorted);
         setZones(zs);
         if (sorted.length > 0) setSelectedIdx(0);
-      })
-      .finally(() => setLoading(false));
-  }, []);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchQueue();
+  }, [datasetId]);
 
   const zonesInReview = zones.filter((z) => z.escalation_needs_review > 0);
   const row = selectedIdx !== null ? queue[selectedIdx] : null;

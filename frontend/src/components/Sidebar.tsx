@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useDataset } from "@/lib/dataset-context";
+import Select from "@/components/Select";
 
 const NAV_ITEMS = [
   { name: "Dashboard", href: "/" },
@@ -15,14 +17,37 @@ const NAV_ITEMS = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { datasetId, datasets, datasetsLoaded, setDatasetId } = useDataset();
 
   return (
     <aside className="sidebar">
-      <div style={{ marginBottom: 48 }}>
+      <div style={{ marginBottom: 32 }}>
         <div className="font-semibold" style={{ fontSize: 16, letterSpacing: "-0.01em" }}>
           Damage Assessment
         </div>
         <div className="text-sm text-muted mt-1">Hurricane Harvey · Gulf Coast</div>
+      </div>
+
+      <div style={{ marginBottom: 32 }}>
+        <div className="text-sm text-muted mb-1">Dataset</div>
+        {!datasetsLoaded ? (
+          <div className="text-sm text-faint">Loading…</div>
+        ) : (
+          <Select
+            ariaLabel="Active dataset"
+            value={datasetId}
+            onChange={(id) => {
+              setDatasetId(id);
+              router.push("/");
+            }}
+            options={datasets.map((d) => ({
+              value: d.id,
+              label: d.name,
+              hint: `${d.tile_count.toLocaleString()} tiles · ${d.zone_count} zones`,
+            }))}
+          />
+        )}
       </div>
 
       <nav>
