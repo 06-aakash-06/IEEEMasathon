@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/assess/:path*", "destination": "/api/assess" }
+  ],
+  "functions": {
+    "api/assess.py": {
+      "maxDuration": 120
+    }
+  }
+}

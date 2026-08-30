@@ -7,12 +7,12 @@ import { DatasetProvider } from "@/lib/dataset-context";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Disaster Intelligence",
+  title: "Strata — Disaster Damage Triage",
   description: "Post-Disaster Satellite Damage Assessment Dashboard",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Disaster Intelligence",
+    title: "Strata",
   },
   formatDetection: {
     telephone: false,

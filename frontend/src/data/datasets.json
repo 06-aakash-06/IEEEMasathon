@@ -1,0 +1,11 @@
+[
+  {
+    "id": "harvey",
+    "name": "Hurricane Harvey (default)",
+    "source": "built-in",
+    "created_at": "2017-08-25T00:00:00+00:00",
+    "tile_count": 440,
+    "zone_count": 17,
+    "available": true
+  }
+]

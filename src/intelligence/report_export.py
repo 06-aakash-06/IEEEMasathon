@@ -15,7 +15,7 @@ def _strip_markdown(line: str) -> str:
     return line.strip()
 
 
-def report_to_pdf_bytes(report_text: str, title: str = "Disaster Intelligence Situation Report") -> bytes:
+def report_to_pdf_bytes(report_text: str, title: str = "Strata Situation Report") -> bytes:
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 16)

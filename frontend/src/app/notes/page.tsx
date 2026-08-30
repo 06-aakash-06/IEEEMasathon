@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { API_BASE, getModelStatus, getAudit, getModelAudit, ModelStatus, AuditRecord, ModelAuditResponse } from "@/lib/api";
+import { getModelStatus, getAudit, getModelAudit, ModelStatus, AuditRecord, ModelAuditResponse } from "@/lib/api";
 import { useDataset } from "@/lib/dataset-context";
 import Select from "@/components/Select";
 
@@ -23,39 +23,31 @@ export default function NotesPage() {
   const [filter, setFilter] = useState("All");
   const [loading, setLoading] = useState(true);
   const [modelAudit, setModelAudit] = useState<ModelAuditResponse | null>(null);
-  const [modelAuditLoading, setModelAuditLoading] = useState(true);
 
   useEffect(() => {
     Promise.all([
       getModelStatus().catch((e) => { setStatusError(e.message); return null; }),
       getAudit(),
-    ]).then(([s, a]) => {
+      getModelAudit().catch((e) => ({ has_data: false, reason: e instanceof Error ? e.message : "Model audit unavailable" } as ModelAuditResponse)),
+    ]).then(([s, a, ma]) => {
       setStatus(s);
       setAudit(a);
+      setModelAudit(ma);
       setLoading(false);
     });
-  }, []);
-
-  useEffect(() => {
-    async function fetchModelAudit() {
-      setModelAuditLoading(true);
-      try {
-        setModelAudit(await getModelAudit());
-      } catch (e) {
-        setModelAudit({ has_data: false, reason: e instanceof Error ? e.message : "Model audit failed" });
-      } finally {
-        setModelAuditLoading(false);
-      }
-    }
-    fetchModelAudit();
   }, [datasetId]);
 
-  const runModelAuditRefresh = () => {
-    setModelAuditLoading(true);
-    getModelAudit(true)
-      .then(setModelAudit)
-      .catch((e) => setModelAudit({ has_data: false, reason: e.message }))
-      .finally(() => setModelAuditLoading(false));
+  const downloadAuditCsv = () => {
+    const header = ["timestamp", "event_type", "filename", "zone_id", "damage_probability", "threshold", "model_version", "priority", "human_decision", "notes"];
+    const rows = audit.map((a) => header.map((h) => String((a as unknown as Record<string, unknown>)[h] ?? "")));
+    const csv = [header, ...rows].map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "audit_log.csv";
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const eventTypes = useMemo(() => ["All", ...Array.from(new Set(audit.map((a) => a.event_type))).sort()], [audit]);
@@ -136,9 +128,7 @@ export default function NotesPage() {
 
       <section className="section">
         <div className="eyebrow mb-2">Spurious-correlation audit</div>
-        {modelAuditLoading ? (
-          <p className="text-muted">Running Grad-CAM border-attention audit over a sample of damage-predicted tiles…</p>
-        ) : modelAudit?.has_data ? (
+        {modelAudit?.has_data ? (
           <>
             <div className={modelAudit.flagged ? "mark mark-mid" : "mark"} style={{ maxWidth: 720 }}>
               <p>{modelAudit.flag_message?.replace(/^[^\w]+\s*/, "")}</p>
@@ -151,7 +141,7 @@ export default function NotesPage() {
             {modelAudit.flagged_tile_examples && modelAudit.flagged_tile_examples.length > 0 && (
               <p className="text-sm text-faint mt-1">Examples: {modelAudit.flagged_tile_examples.slice(0, 5).join(", ")}</p>
             )}
-            <button className="btn btn-ghost mt-2" onClick={runModelAuditRefresh}>Re-run audit</button>
+            <p className="text-sm text-faint mt-2">Precomputed offline for this demo bundle; re-running requires the local model service.</p>
           </>
         ) : (
           <p className="text-muted">{modelAudit?.reason || "Model audit unavailable."}</p>
@@ -233,7 +223,7 @@ export default function NotesPage() {
               </div>
             )}
 
-            <a className="btn btn-ghost mt-3" href={`${API_BASE}/api/audit/csv`}>Download audit log</a>
+            <button className="btn btn-ghost mt-3" onClick={downloadAuditCsv}>Download audit log</button>
           </>
         )}
       </section>

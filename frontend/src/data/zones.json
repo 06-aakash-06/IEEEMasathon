@@ -1,0 +1,1073 @@
+[
+  {
+    "zone_id": 0,
+    "tile_count": 90,
+    "damage_count": 90,
+    "avg_confidence": 0.9958,
+    "avg_damage_probability": 0.9958,
+    "min_lat": 29.744127,
+    "max_lat": 29.787348,
+    "min_lon": -95.64422,
+    "max_lon": -95.517912,
+    "centroid_lat": 29.763614455555555,
+    "centroid_lon": -95.59086174444444,
+    "escalation_auto_confirm": 90,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.696,
+    "avg_reliability_score": 0.8987,
+    "shelter": {
+      "has_data": false,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -95.59086174444444,
+        "latitude": 29.763614455555555
+      },
+      "distance_to_track_km": 152.46,
+      "nearest_waypoint": {
+        "datetime": "2017-08-28 12:00",
+        "lat": 28.5,
+        "lon": -96.2,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 997,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 150,
+            "se": 150,
+            "sw": 30,
+            "nw": 0
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "OUTER_RAIN_BAND_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 1,
+    "tile_count": 59,
+    "damage_count": 59,
+    "avg_confidence": 0.9970966101694915,
+    "avg_damage_probability": 0.9970966101694915,
+    "min_lat": 29.831269,
+    "max_lat": 29.866123,
+    "min_lon": -95.654576,
+    "max_lon": -95.625313,
+    "centroid_lat": 29.847085610169493,
+    "centroid_lon": -95.63791377966102,
+    "escalation_auto_confirm": 59,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.6973,
+    "avg_reliability_score": 0.8533,
+    "shelter": {
+      "has_data": false,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -95.63791377966102,
+        "latitude": 29.847085610169493
+      },
+      "distance_to_track_km": 159.42,
+      "nearest_waypoint": {
+        "datetime": "2017-08-28 12:00",
+        "lat": 28.5,
+        "lon": -96.2,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 997,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 150,
+            "se": 150,
+            "sw": 30,
+            "nw": 0
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "OUTER_RAIN_BAND_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 2,
+    "tile_count": 2,
+    "damage_count": 2,
+    "avg_confidence": 0.71515,
+    "avg_damage_probability": 0.71515,
+    "min_lat": 28.493358,
+    "max_lat": 28.506653000000004,
+    "min_lon": -96.964692,
+    "max_lon": -96.953084,
+    "centroid_lat": 28.5000055,
+    "centroid_lon": -96.958888,
+    "escalation_auto_confirm": 1,
+    "escalation_needs_review": 1,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.4479,
+    "avg_reliability_score": 0.5305,
+    "shelter": {
+      "has_data": false,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -96.958888,
+        "latitude": 28.5000055
+      },
+      "distance_to_track_km": 36.1,
+      "nearest_waypoint": {
+        "datetime": "2017-08-26 06:00",
+        "lat": 28.2,
+        "lon": -97.1,
+        "wind_mph": 121,
+        "wind_kt": 105,
+        "pressure_mb": 948,
+        "cat": 3,
+        "status": "HU",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 120,
+            "se": 100,
+            "sw": 70,
+            "nw": 70
+          },
+          "r50": {
+            "ne": 50,
+            "se": 50,
+            "sw": 30,
+            "nw": 40
+          },
+          "r64": {
+            "ne": 30,
+            "se": 25,
+            "sw": 20,
+            "nw": 25
+          }
+        }
+      },
+      "contextual_wind_risk": "MODERATE_PROXIMITY_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 3,
+    "tile_count": 11,
+    "damage_count": 11,
+    "avg_confidence": 0.9628636363636364,
+    "avg_damage_probability": 0.9628636363636364,
+    "min_lat": 30.030828000000003,
+    "max_lat": 30.04195,
+    "min_lon": -93.814698,
+    "max_lon": -93.795337,
+    "centroid_lat": 30.036317727272728,
+    "centroid_lon": -93.808711,
+    "escalation_auto_confirm": 11,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.6651,
+    "avg_reliability_score": 0.7038,
+    "shelter": {
+      "has_data": false,
+      "reason": "HTTP Error 500: Internal Server Error"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -93.808711,
+        "latitude": 30.036317727272728
+      },
+      "distance_to_track_km": 39.7,
+      "nearest_waypoint": {
+        "datetime": "2017-08-30 08:00",
+        "lat": 29.8,
+        "lon": -93.5,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 991,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 60,
+            "se": 60,
+            "sw": 70,
+            "nw": 70
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "MODERATE_PROXIMITY_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 4,
+    "tile_count": 11,
+    "damage_count": 11,
+    "avg_confidence": 0.9183181818181818,
+    "avg_damage_probability": 0.9183181818181818,
+    "min_lat": 29.825085,
+    "max_lat": 29.847127,
+    "min_lon": -95.102753,
+    "max_lon": -95.069213,
+    "centroid_lat": 29.837056181818184,
+    "centroid_lon": -95.0866350909091,
+    "escalation_auto_confirm": 9,
+    "escalation_needs_review": 2,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.6242,
+    "avg_reliability_score": 0.7041,
+    "shelter": {
+      "has_data": false,
+      "reason": "HTTP Error 500: Internal Server Error"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -95.0866350909091,
+        "latitude": 29.837056181818184
+      },
+      "distance_to_track_km": 151.7,
+      "nearest_waypoint": {
+        "datetime": "2017-08-30 06:00",
+        "lat": 29.4,
+        "lon": -93.6,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 990,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 70,
+            "se": 70,
+            "sw": 70,
+            "nw": 70
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "OUTER_RAIN_BAND_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 5,
+    "tile_count": 4,
+    "damage_count": 4,
+    "avg_confidence": 0.99255,
+    "avg_damage_probability": 0.99255,
+    "min_lat": 30.034174,
+    "max_lat": 30.043916999999997,
+    "min_lon": -95.188975,
+    "max_lon": -95.176677,
+    "centroid_lat": 30.038428,
+    "centroid_lon": -95.18168349999999,
+    "escalation_auto_confirm": 4,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.693,
+    "avg_reliability_score": 0.8968,
+    "shelter": {
+      "has_data": false,
+      "reason": "The read operation timed out"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -95.18168349999999,
+        "latitude": 30.038428
+      },
+      "distance_to_track_km": 164.23,
+      "nearest_waypoint": {
+        "datetime": "2017-08-30 08:00",
+        "lat": 29.8,
+        "lon": -93.5,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 991,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 60,
+            "se": 60,
+            "sw": 70,
+            "nw": 70
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "OUTER_RAIN_BAND_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 6,
+    "tile_count": 3,
+    "damage_count": 3,
+    "avg_confidence": 0.9188333333333333,
+    "avg_damage_probability": 0.9188333333333333,
+    "min_lat": 29.808626,
+    "max_lat": 29.81777,
+    "min_lon": -95.669197,
+    "max_lon": -95.665168,
+    "centroid_lat": 29.814478999999995,
+    "centroid_lon": -95.667439,
+    "escalation_auto_confirm": 3,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.6237,
+    "avg_reliability_score": 0.6551,
+    "shelter": {
+      "has_data": false,
+      "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -95.667439,
+        "latitude": 29.814478999999995
+      },
+      "distance_to_track_km": 155.04,
+      "nearest_waypoint": {
+        "datetime": "2017-08-28 12:00",
+        "lat": 28.5,
+        "lon": -96.2,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 997,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 150,
+            "se": 150,
+            "sw": 30,
+            "nw": 0
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "OUTER_RAIN_BAND_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 7,
+    "tile_count": 4,
+    "damage_count": 4,
+    "avg_confidence": 1.0,
+    "avg_damage_probability": 1.0,
+    "min_lat": 29.893086,
+    "max_lat": 29.898411,
+    "min_lon": -93.99903,
+    "max_lon": -93.993956,
+    "centroid_lat": 29.89660575,
+    "centroid_lon": -93.995707,
+    "escalation_auto_confirm": 4,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.7,
+    "avg_reliability_score": 0.9879,
+    "shelter": {
+      "has_data": false,
+      "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -93.995707,
+        "latitude": 29.89660575
+      },
+      "distance_to_track_km": 49.0,
+      "nearest_waypoint": {
+        "datetime": "2017-08-30 08:00",
+        "lat": 29.8,
+        "lon": -93.5,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 991,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 60,
+            "se": 60,
+            "sw": 70,
+            "nw": 70
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "MODERATE_PROXIMITY_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 8,
+    "tile_count": 7,
+    "damage_count": 7,
+    "avg_confidence": 0.8225714285714286,
+    "avg_damage_probability": 0.8225714285714286,
+    "min_lat": 28.788018,
+    "max_lat": 28.811856,
+    "min_lon": -96.99991,
+    "max_lon": -96.956603,
+    "centroid_lat": 28.79598157142857,
+    "centroid_lon": -96.97438542857142,
+    "escalation_auto_confirm": 5,
+    "escalation_needs_review": 2,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.5538,
+    "avg_reliability_score": 0.6371,
+    "shelter": {
+      "has_data": false,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -96.97438542857142,
+        "latitude": 28.79598157142857
+      },
+      "distance_to_track_km": 17.0,
+      "nearest_waypoint": {
+        "datetime": "2017-08-28 00:00",
+        "lat": 28.8,
+        "lon": -96.8,
+        "wind_mph": 40,
+        "wind_kt": 35,
+        "pressure_mb": 997,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 120,
+            "se": 60,
+            "sw": 30,
+            "nw": 60
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "HIGH_PROXIMITY_IMPACT_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 9,
+    "tile_count": 4,
+    "damage_count": 4,
+    "avg_confidence": 0.995,
+    "avg_damage_probability": 0.995,
+    "min_lat": 30.029502,
+    "max_lat": 30.038219,
+    "min_lon": -95.080244,
+    "max_lon": -95.065596,
+    "centroid_lat": 30.033829750000002,
+    "centroid_lon": -95.07521925,
+    "escalation_auto_confirm": 4,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.6953,
+    "avg_reliability_score": 0.8795,
+    "shelter": {
+      "has_data": false,
+      "reason": "The read operation timed out"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -95.07521925,
+        "latitude": 30.033829750000002
+      },
+      "distance_to_track_km": 154.03,
+      "nearest_waypoint": {
+        "datetime": "2017-08-30 08:00",
+        "lat": 29.8,
+        "lon": -93.5,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 991,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 60,
+            "se": 60,
+            "sw": 70,
+            "nw": 70
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "OUTER_RAIN_BAND_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 10,
+    "tile_count": 4,
+    "damage_count": 4,
+    "avg_confidence": 0.946225,
+    "avg_damage_probability": 0.946225,
+    "min_lat": 29.988553999999997,
+    "max_lat": 30.004237,
+    "min_lon": -95.142871,
+    "max_lon": -95.137992,
+    "centroid_lat": 29.993776,
+    "centroid_lon": -95.140612,
+    "escalation_auto_confirm": 4,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.6494,
+    "avg_reliability_score": 0.8188,
+    "shelter": {
+      "has_data": false,
+      "reason": "The read operation timed out"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -95.140612,
+        "latitude": 29.993776
+      },
+      "distance_to_track_km": 159.61,
+      "nearest_waypoint": {
+        "datetime": "2017-08-30 08:00",
+        "lat": 29.8,
+        "lon": -93.5,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 991,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 60,
+            "se": 60,
+            "sw": 70,
+            "nw": 70
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "OUTER_RAIN_BAND_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 11,
+    "tile_count": 5,
+    "damage_count": 5,
+    "avg_confidence": 0.9974399999999999,
+    "avg_damage_probability": 0.9974399999999999,
+    "min_lat": 30.135546,
+    "max_lat": 30.149140000000003,
+    "min_lon": -93.982406,
+    "max_lon": -93.964012,
+    "centroid_lat": 30.1405392,
+    "centroid_lon": -93.9714436,
+    "escalation_auto_confirm": 5,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.6976,
+    "avg_reliability_score": 0.9264,
+    "shelter": {
+      "has_data": false,
+      "reason": "The read operation timed out"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -93.9714436,
+        "latitude": 30.1405392
+      },
+      "distance_to_track_km": 55.15,
+      "nearest_waypoint": {
+        "datetime": "2017-08-30 12:00",
+        "lat": 30.1,
+        "lon": -93.4,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 992,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 40,
+            "se": 60,
+            "sw": 70,
+            "nw": 40
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "MODERATE_PROXIMITY_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 12,
+    "tile_count": 9,
+    "damage_count": 9,
+    "avg_confidence": 0.9843000000000001,
+    "avg_damage_probability": 0.9843000000000001,
+    "min_lat": 29.595290999999996,
+    "max_lat": 29.610518,
+    "min_lon": -95.294256,
+    "max_lon": -95.272097,
+    "centroid_lat": 29.604821111111114,
+    "centroid_lon": -95.28182677777778,
+    "escalation_auto_confirm": 9,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.6852,
+    "avg_reliability_score": 0.8551,
+    "shelter": {
+      "has_data": false,
+      "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -95.28182677777778,
+        "latitude": 29.604821111111114
+      },
+      "distance_to_track_km": 146.84,
+      "nearest_waypoint": {
+        "datetime": "2017-08-28 18:00",
+        "lat": 28.4,
+        "lon": -95.9,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 997,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 150,
+            "se": 150,
+            "sw": 60,
+            "nw": 0
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "OUTER_RAIN_BAND_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 13,
+    "tile_count": 5,
+    "damage_count": 5,
+    "avg_confidence": 0.97686,
+    "avg_damage_probability": 0.97686,
+    "min_lat": 28.481956,
+    "max_lat": 28.496159999999996,
+    "min_lon": -96.878523,
+    "max_lon": -96.862317,
+    "centroid_lat": 28.4903828,
+    "centroid_lon": -96.8726704,
+    "escalation_auto_confirm": 5,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.6782,
+    "avg_reliability_score": 0.8679,
+    "shelter": {
+      "has_data": false,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -96.8726704,
+        "latitude": 28.4903828
+      },
+      "distance_to_track_km": 35.15,
+      "nearest_waypoint": {
+        "datetime": "2017-08-28 00:00",
+        "lat": 28.8,
+        "lon": -96.8,
+        "wind_mph": 40,
+        "wind_kt": 35,
+        "pressure_mb": 997,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 120,
+            "se": 60,
+            "sw": 30,
+            "nw": 60
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "MODERATE_PROXIMITY_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 14,
+    "tile_count": 3,
+    "damage_count": 3,
+    "avg_confidence": 0.9812,
+    "avg_damage_probability": 0.9812,
+    "min_lat": 30.206031,
+    "max_lat": 30.218462,
+    "min_lon": -93.674203,
+    "max_lon": -93.6712,
+    "centroid_lat": 30.211639666666667,
+    "centroid_lon": -93.67272266666667,
+    "escalation_auto_confirm": 3,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.6823,
+    "avg_reliability_score": 0.7761,
+    "shelter": {
+      "has_data": false,
+      "reason": "<urlopen error [Errno 61] Connection refused>"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -93.67272266666667,
+        "latitude": 30.211639666666667
+      },
+      "distance_to_track_km": 29.01,
+      "nearest_waypoint": {
+        "datetime": "2017-08-30 12:00",
+        "lat": 30.1,
+        "lon": -93.4,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 992,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 40,
+            "se": 60,
+            "sw": 70,
+            "nw": 40
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "HIGH_PROXIMITY_IMPACT_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 15,
+    "tile_count": 4,
+    "damage_count": 4,
+    "avg_confidence": 0.9915499999999999,
+    "avg_damage_probability": 0.9915499999999999,
+    "min_lat": 29.877006,
+    "max_lat": 29.878279,
+    "min_lon": -95.086799,
+    "max_lon": -95.08178,
+    "centroid_lat": 29.877701249999998,
+    "centroid_lon": -95.0845265,
+    "escalation_auto_confirm": 4,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.692,
+    "avg_reliability_score": 0.7546,
+    "shelter": {
+      "has_data": false,
+      "reason": "The read operation timed out"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -95.0845265,
+        "latitude": 29.877701249999998
+      },
+      "distance_to_track_km": 152.99,
+      "nearest_waypoint": {
+        "datetime": "2017-08-30 06:00",
+        "lat": 29.4,
+        "lon": -93.6,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 990,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 70,
+            "se": 70,
+            "sw": 70,
+            "nw": 70
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "OUTER_RAIN_BAND_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  },
+  {
+    "zone_id": 16,
+    "tile_count": 2,
+    "damage_count": 2,
+    "avg_confidence": 1.0,
+    "avg_damage_probability": 1.0,
+    "min_lat": 30.015979,
+    "max_lat": 30.01925,
+    "min_lon": -95.222551,
+    "max_lon": -95.221827,
+    "centroid_lat": 30.0176145,
+    "centroid_lon": -95.222189,
+    "escalation_auto_confirm": 2,
+    "escalation_needs_review": 0,
+    "escalation_clear": 0,
+    "avg_survivor_priority": 0.7,
+    "avg_reliability_score": 0.9536,
+    "shelter": {
+      "has_data": false,
+      "reason": "The read operation timed out"
+    },
+    "storm_context": {
+      "storm_name": "Harvey",
+      "has_coordinates": true,
+      "coordinates": {
+        "longitude": -95.222189,
+        "latitude": 30.0176145
+      },
+      "distance_to_track_km": 167.75,
+      "nearest_waypoint": {
+        "datetime": "2017-08-30 08:00",
+        "lat": 29.8,
+        "lon": -93.5,
+        "wind_mph": 46,
+        "wind_kt": 40,
+        "pressure_mb": 991,
+        "cat": 0,
+        "status": "TS",
+        "wind_radii_nm": {
+          "r34": {
+            "ne": 60,
+            "se": 60,
+            "sw": 70,
+            "nw": 70
+          },
+          "r50": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          },
+          "r64": {
+            "ne": 0,
+            "se": 0,
+            "sw": 0,
+            "nw": 0
+          }
+        }
+      },
+      "contextual_wind_risk": "OUTER_RAIN_BAND_ZONE",
+      "disclaimer": "Storm proximity provides meteorological context; damage assessment relies on visual imagery evidence."
+    }
+  }
+]

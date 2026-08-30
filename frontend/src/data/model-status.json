@@ -1,0 +1,58 @@
+{
+  "model_version": "ensemble-v1[convnext,efficientnet,resnet_rso]",
+  "members": [
+    {
+      "name": "convnext",
+      "state": "fine_tuned",
+      "detail": "Loaded convnext_best.pt",
+      "val_f1": 0.996901072705602,
+      "val_recall": 0.9957142857142857
+    },
+    {
+      "name": "resnet_rso",
+      "state": "fine_tuned",
+      "detail": "Loaded resnet_rso_best.pt",
+      "val_f1": 0.9720511605873994,
+      "val_recall": 0.9771428571428571
+    },
+    {
+      "name": "efficientnet",
+      "state": "fine_tuned",
+      "detail": "Loaded efficientnet_best.pt",
+      "val_f1": 0.9949940405244339,
+      "val_recall": 0.9938095238095238
+    },
+    {
+      "name": "remoteclip",
+      "state": "head_missing",
+      "detail": "Domain weights loaded but no fitted sklearn head; run scripts/fit_remoteclip_head.py",
+      "val_f1": null,
+      "val_recall": null
+    },
+    {
+      "name": "vlm",
+      "state": "disabled_env",
+      "detail": "Moondream2 download disabled in this environment (set ENABLE_MOONDREAM=1)",
+      "val_f1": null,
+      "val_recall": null
+    },
+    {
+      "name": "baseline_cnn",
+      "state": "disabled",
+      "detail": "Disabled in EnsembleConfig",
+      "val_f1": null,
+      "val_recall": null
+    }
+  ],
+  "classification_threshold": 0.5,
+  "high_priority_threshold": 0.7,
+  "medium_priority_threshold": 0.4,
+  "stacker_type": "EnsembleStacker (weighted_average)",
+  "calibration_enabled": false,
+  "gradcam_models": [
+    "convnext",
+    "resnet_rso",
+    "efficientnet"
+  ],
+  "remoteclip_similarity_available": true
+}

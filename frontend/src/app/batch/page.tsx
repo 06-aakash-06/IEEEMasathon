@@ -1,11 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import { runBatchAssessment, BatchManifestTotals } from "@/lib/api";
-import { useDataset } from "@/lib/dataset-context";
+import { liveAssessBatch, LiveBatchResponse } from "@/lib/api";
 
-const ACCEPTED = ".jpg,.jpeg,.png,.bmp,.tif,.tiff,.webp,.zip";
+const ACCEPTED = ".jpg,.jpeg,.png";
+const MAX_FILES = 40;
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -13,20 +12,19 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function escalationLabel(bucket?: string) {
+  if (bucket === "auto_confirm") return "Auto-confirm";
+  if (bucket === "needs_review") return "Needs review";
+  if (bucket === "clear") return "Clear";
+  return bucket || "—";
+}
+
 export default function BatchPage() {
-  const router = useRouter();
-  const { setDatasetId, refreshDatasets } = useDataset();
   const [files, setFiles] = useState<File[]>([]);
-  const [incidentName, setIncidentName] = useState("");
+  const [threshold, setThreshold] = useState(0.5);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{
-    totals: BatchManifestTotals | null;
-    filename: string;
-    url: string;
-    datasetId: string | null;
-    datasetName: string | null;
-  } | null>(null);
+  const [result, setResult] = useState<LiveBatchResponse | null>(null);
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -36,7 +34,7 @@ export default function BatchPage() {
       const seen = new Set(prev.map((f) => `${f.name}:${f.size}`));
       const next = [...prev];
       Array.from(incoming).forEach((f) => {
-        if (!seen.has(`${f.name}:${f.size}`)) next.push(f);
+        if (!seen.has(`${f.name}:${f.size}`) && next.length < MAX_FILES) next.push(f);
       });
       return next;
     });
@@ -44,7 +42,6 @@ export default function BatchPage() {
   };
 
   const reset = () => {
-    if (result) URL.revokeObjectURL(result.url);
     setFiles([]);
     setResult(null);
     setError(null);
@@ -54,22 +51,10 @@ export default function BatchPage() {
   const run = async () => {
     setRunning(true);
     setError(null);
-    if (result) URL.revokeObjectURL(result.url);
     setResult(null);
     try {
-      const res = await runBatchAssessment({
-        files,
-        incidentName: incidentName.trim() || undefined,
-        datasetName: incidentName.trim() || undefined,
-      });
-      setResult({
-        totals: res.totals,
-        filename: res.filename,
-        url: URL.createObjectURL(res.blob),
-        datasetId: res.datasetId,
-        datasetName: res.datasetName,
-      });
-      if (res.datasetId) await refreshDatasets();
+      const res = await liveAssessBatch(files, threshold);
+      setResult(res);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Batch assessment failed");
     } finally {
@@ -77,26 +62,29 @@ export default function BatchPage() {
     }
   };
 
-  const viewInDashboard = () => {
-    if (!result?.datasetId) return;
-    setDatasetId(result.datasetId);
-    router.push("/");
-  };
-
   const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
+  const damageCount = result?.tiles.filter((t) => t.prediction === "damage").length ?? 0;
 
   return (
     <div>
       <header className="page-header">
         <h1>Batch Assessment</h1>
         <p className="text-muted mt-1">
-          Assess any set of images — from this dataset or any other. Upload individual files or a zip;
-          results come back as one archive of per-zone reports and explainability artifacts, and are also
-          saved as a browsable dataset you can switch to from the sidebar.
+          Runs the live three-model ensemble (ConvNeXt, ResNet-50+RSP, EfficientNet) on every
+          uploaded image and clusters flagged tiles into zones.
         </p>
       </header>
 
       <section className="section">
+        <div className="mark mb-2" style={{ maxWidth: 720 }}>
+          <p className="text-sm text-muted">
+            This runs live on Vercel, so keep it small: {MAX_FILES} images max, and the whole
+            upload has to fit in ~4MB (Vercel Functions cap request bodies there). Grad-CAM and
+            the reconstruction diff aren&apos;t computed per-tile here — open a result in Tile
+            Analysis for those.
+          </p>
+        </div>
+
         <div className="eyebrow mb-2">Input</div>
         <div
           className={`dropzone${dragging ? " dragging" : ""}`}
@@ -108,9 +96,10 @@ export default function BatchPage() {
           tabIndex={0}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         >
-          <div className="font-medium">Drop images or a zip archive here</div>
+          <div className="font-medium">Drop images here</div>
           <div className="text-sm text-muted mt-1">
-            Any dataset. Images without coordinates in their filename are still assessed and reported as location unknown.
+            JPEG/PNG. Filenames like <span className="mono">lon_lat.jpeg</span> get geolocated
+            and clustered into zones; others are still assessed, just shown as location unknown.
           </div>
           <input
             ref={inputRef}
@@ -145,26 +134,18 @@ export default function BatchPage() {
           </div>
         )}
 
-        <div className="mt-3" style={{ maxWidth: 420 }}>
-          <label className="text-sm text-muted" htmlFor="incident-name">Incident name (optional)</label>
+        <div className="mt-3" style={{ maxWidth: 400 }}>
+          <div className="text-sm text-muted mb-1">Decision threshold {threshold.toFixed(2)}</div>
           <input
-            id="incident-name"
-            type="text"
-            value={incidentName}
-            onChange={(e) => setIncidentName(e.target.value)}
-            placeholder="e.g. Cyclone Remal 2024"
-            style={{ width: "100%", marginTop: 8, display: "block" }}
+            type="range" min={0.1} max={0.9} step={0.05} value={threshold}
+            onChange={(e) => setThreshold(Number(e.target.value))}
+            style={{ display: "block", width: "100%" }}
           />
         </div>
 
         <button className="btn btn-primary mt-3" disabled={files.length === 0 || running} onClick={run}>
-          {running ? "Assessing — this runs the full ensemble on every image…" : "Run batch assessment"}
+          {running ? "Assessing — running the ensemble on every image…" : "Run batch assessment"}
         </button>
-        {running && (
-          <p className="text-sm text-muted mt-2">
-            Each image goes through five models, Grad-CAM, and the reconstruction diff. Large batches take a while.
-          </p>
-        )}
         {error && <p className="text-accent mt-2">{error}</p>}
       </section>
 
@@ -172,43 +153,82 @@ export default function BatchPage() {
         <section className="section">
           <hr className="section-rule" />
           <div className="eyebrow mb-2">Result</div>
-          {result.totals && (
-            <div className="grid grid-4 mb-3">
-              <div>
-                <div className="stat-label">Images assessed</div>
-                <div className="stat-value-sm">{result.totals.total_images_assessed.toLocaleString()}</div>
-              </div>
-              <div>
-                <div className="stat-label">Flagged damage</div>
-                <div className="stat-value-sm text-accent">{result.totals.predicted_damage_count.toLocaleString()}</div>
-              </div>
-              <div>
-                <div className="stat-label">Zones formed</div>
-                <div className="stat-value-sm">{result.totals.num_spatial_clusters.toLocaleString()}</div>
-              </div>
-              <div>
-                <div className="stat-label">Location unknown</div>
-                <div className="stat-value-sm">{result.totals.ungeolocated_count.toLocaleString()}</div>
+          <div className="grid grid-4 mb-3">
+            <div>
+              <div className="stat-label">Images assessed</div>
+              <div className="stat-value-sm">{result.tiles.length}</div>
+            </div>
+            <div>
+              <div className="stat-label">Flagged damage</div>
+              <div className="stat-value-sm text-accent">{damageCount}</div>
+            </div>
+            <div>
+              <div className="stat-label">Zones formed</div>
+              <div className="stat-value-sm">{result.zones.length}</div>
+            </div>
+            <div>
+              <div className="stat-label">Location unknown</div>
+              <div className="stat-value-sm">{result.tiles.filter((t) => t.longitude == null).length}</div>
+            </div>
+          </div>
+
+          {result.zones.length > 0 && (
+            <div className="mb-3">
+              <div className="eyebrow mb-2">Zones</div>
+              <div className="table-scroll" style={{ maxWidth: 720 }}>
+                <table className="table text-sm">
+                  <thead>
+                    <tr>
+                      <th>Zone</th>
+                      <th>Tiles</th>
+                      <th>Damaged</th>
+                      <th>Avg P(damage)</th>
+                      <th>Centroid</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.zones.map((z) => (
+                      <tr key={z.zone_id}>
+                        <td>{z.zone_id}</td>
+                        <td>{z.tile_count}</td>
+                        <td>{z.damage_count}</td>
+                        <td>{(z.avg_damage_probability * 100).toFixed(1)}%</td>
+                        <td className="mono">{z.centroid_lat.toFixed(3)}, {z.centroid_lon.toFixed(3)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           )}
-          <p className="text-muted mb-2" style={{ maxWidth: 720 }}>
-            The archive contains a per-zone PDF report, per-tile original / Grad-CAM / reconstruction-diff
-            images grouped by zone, zone and tile summary tables, and a top-level manifest.
-          </p>
-          {result.datasetId && (
-            <p className="text-muted mb-2" style={{ maxWidth: 720 }}>
-              Also saved as dataset <span className="font-medium">{result.datasetName || result.datasetId}</span> —
-              browse it in the Dashboard, Zones, Tile Analysis, and Review Queue exactly like Harvey, via the
-              dataset picker in the sidebar.
-            </p>
-          )}
-          <div className="flex gap-1">
-            <a className="btn btn-primary" href={result.url} download={result.filename}>Download archive</a>
-            {result.datasetId && (
-              <button className="btn btn-primary" onClick={viewInDashboard}>View in Dashboard</button>
-            )}
-            <button className="btn btn-ghost" onClick={reset}>Start another batch</button>
+
+          <div className="eyebrow mb-2">Tiles</div>
+          <div className="table-scroll" style={{ maxWidth: 880 }}>
+            <table className="table text-sm">
+              <thead>
+                <tr>
+                  <th>Filename</th>
+                  <th>P(damage)</th>
+                  <th>Priority</th>
+                  <th>Escalation</th>
+                  <th>Zone</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.tiles.map((t) => (
+                  <tr key={t.filename}>
+                    <td className="mono">{t.filename}</td>
+                    <td>{(t.damage_probability * 100).toFixed(1)}%</td>
+                    <td>
+                      <span className={t.priority === "HIGH" ? "dot dot-high" : t.priority === "MEDIUM" ? "dot dot-mid" : "dot dot-low"} />
+                      {t.priority}
+                    </td>
+                    <td>{escalationLabel(t.escalation_bucket)}</td>
+                    <td>{t.zone_id >= 0 ? t.zone_id : "Unclustered"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
       )}

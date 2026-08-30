@@ -2,8 +2,8 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Disaster Intelligence',
-    short_name: 'Disaster App',
+    name: 'Strata — Disaster Damage Triage',
+    short_name: 'Strata',
     description: 'Post-Disaster Satellite Damage Assessment Dashboard',
     start_url: '/',
     display: 'standalone',

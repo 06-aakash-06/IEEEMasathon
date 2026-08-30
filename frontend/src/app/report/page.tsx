@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getReport, reportCsvUrl, reportPdfUrl, ReportResponse } from "@/lib/api";
+import { getReport, reportCsvUrl, ReportResponse } from "@/lib/api";
 import { useDataset } from "@/lib/dataset-context";
 
 function renderMarkdown(text: string) {
@@ -163,7 +163,6 @@ export default function ReportPage() {
           <section className="section">
             <div className="flex gap-1">
               <a className="btn btn-ghost" href={reportCsvUrl()}>Download CSV</a>
-              <a className="btn btn-ghost" href={reportPdfUrl()}>Download PDF</a>
             </div>
           </section>
         </>

@@ -1,10 +1,23 @@
-export const API_BASE = "http://localhost:8000";
+// Strata reads Hurricane Harvey (the built-in demo corpus) from a static snapshot bundled at
+// build time (frontend/src/data/*.json, exported by scripts/export_static_frontend_data.py
+// from the real 5-model ensemble's precomputed output) -- no backend needed to browse it.
+// Two things run live, as real Vercel Python Functions (frontend/api/*.py):
+//   - the situation-report narrative, via the Next.js route at /api/situation-report
+//   - single-tile and small-batch assessment, via frontend/api/assess.py, which runs the
+//     actual ConvNeXt/ResNet/EfficientNet ensemble + Grad-CAM + reconstruction-diff on
+//     whatever image(s) you upload (see liveAssessTile / liveAssessBatch below)
+import tilesData from "@/data/tiles.json";
+import zonesData from "@/data/zones.json";
+import dashboardMetricsData from "@/data/dashboard-metrics.json";
+import stormTrackData from "@/data/storm-track.json";
+import datasetsData from "@/data/datasets.json";
+import modelStatusData from "@/data/model-status.json";
+import modelAuditData from "@/data/model-audit.json";
 
 // --- Active dataset -----------------------------------------------------
-// Every read endpoint (zones, tiles, images, report, ...) accepts a dataset_id query
-// param and defaults to "harvey" server-side. The frontend keeps track of whichever
-// dataset the user has selected (persisted so it survives a page reload) and stamps it
-// onto every request automatically.
+// This deployment ships one precomputed dataset (Harvey). The switcher plumbing is kept so
+// the sidebar still works exactly like the live app, but nothing can add a second dataset
+// here since that requires the live 5-model pipeline (see Batch Assessment page).
 const DATASET_STORAGE_KEY = "activeDatasetId";
 export const HARVEY_DATASET_ID = "harvey";
 
@@ -62,28 +75,17 @@ export interface StormContext {
   disclaimer?: string;
 }
 
-export interface VlmExplanation {
-  raw_answer?: string;
-  is_active?: boolean;
-  damage_score?: number;
-  [key: string]: unknown;
-}
-
 export interface GradcamStability {
   stability: number;
   agreement_level: "STABLE" | "MODERATE" | "UNSTABLE";
   n_perturbations: number;
 }
 
-export interface RemoteclipSimilarity {
+// Slimmer than the live pipeline's RemoteclipSimilarity: the precomputed batch CSV only
+// carries the similarity level and margin, not the raw centroid distances.
+export interface PrecomputedRemoteclipSimilarity {
   similarity_level: "HIGH" | "LOW";
-  nearest_centroid: "damage" | "no_damage";
-  sim_damage: number;
-  sim_no_damage: number;
-  max_similarity: number;
   margin: number;
-  margin_normalized: number;
-  is_out_of_distribution: boolean;
 }
 
 export interface ActiveSensing {
@@ -92,27 +94,35 @@ export interface ActiveSensing {
   reasons: string[];
 }
 
-export interface ReliabilityScore {
+// Slimmer than the live pipeline's ReliabilityScore: no tier0/tier1 component breakdown in
+// the precomputed batch CSV, just the final score + label.
+export interface PrecomputedReliability {
   reliability_score: number;
   reliability_label: "LOW" | "MEDIUM" | "HIGH";
-  tier0_score: number;
-  tier0_components: Record<string, number>;
-  tier1_score: number | null;
-  tier1_components: Record<string, number> | null;
 }
 
-export interface ReconstructionDiff {
-  original: string;
-  reconstruction: string;
-  error_heatmap: string;
-  error_overlay: string;
-  mean_error: number;
-  max_error: number;
-  damage_area_fraction: number;
+export interface ShelterCandidate {
+  name: string;
+  lat: number;
+  lon: number;
+  distance_km: number;
+  bearing: string;
+  tags: Record<string, string>;
 }
 
-export interface AssessmentResult {
-  reconstruction: ReconstructionDiff | null;
+export interface ShelterResponse {
+  has_data: boolean;
+  reason?: string;
+  nearest?: ShelterCandidate;
+  alternatives?: ShelterCandidate[];
+  source?: string;
+}
+
+// A per-tile snapshot of what the live pipeline's /api/tiles/assess would have returned,
+// built from the precomputed batch CSV. Grad-CAM overlays, the reconstruction diff, and the
+// VLM explanation are only ever generated at live-inference time, so those come back empty —
+// the tile page already renders an honest "unavailable" state for each when empty/null.
+export interface PrecomputedAssessment {
   filename: string;
   prediction: string;
   damage_probability: number;
@@ -124,17 +134,16 @@ export interface AssessmentResult {
   survivor_priority_score: number;
   escalation_bucket: string;
   requires_human_review: boolean;
-  triage_reasons: string[];
   coordinates: [number, number] | null;
   storm_context: StormContext;
-  gradcam_overlay: string | null;
-  gradcam_source_model: string | null;
   gradcam_overlays: Record<string, string>;
+  gradcam_source_model: string | null;
   gradcam_stability: GradcamStability | null;
-  remoteclip_similarity: RemoteclipSimilarity | null;
+  remoteclip_similarity: PrecomputedRemoteclipSimilarity | null;
   active_sensing: ActiveSensing;
-  reliability: ReliabilityScore;
-  vlm_explanation: VlmExplanation | null;
+  reliability: PrecomputedReliability;
+  reconstruction: null;
+  vlm_explanation: null;
   model_version: string;
   threshold_used: number;
   zone_id: number | null;
@@ -154,6 +163,7 @@ export interface Tile {
   latitude: number;
   disagreement_level?: string;
   disagreement_std?: number;
+  storm_context?: StormContext;
   [key: string]: unknown;
 }
 
@@ -170,23 +180,8 @@ export interface ZoneSummary {
   escalation_clear: number;
   avg_survivor_priority: number | null;
   avg_reliability_score: number | null;
-}
-
-export interface ShelterCandidate {
-  name: string;
-  lat: number;
-  lon: number;
-  distance_km: number;
-  bearing: string;
-  tags: Record<string, string>;
-}
-
-export interface ShelterResponse {
-  has_data: boolean;
-  reason?: string;
-  nearest?: ShelterCandidate;
-  alternatives?: ShelterCandidate[];
-  source?: string;
+  shelter?: ShelterResponse;
+  storm_context?: StormContext;
 }
 
 export interface ModelAuditResponse {
@@ -247,44 +242,15 @@ export interface ReportResponse {
   digests?: { zone_id: number; text: string }[];
 }
 
-export interface BatchManifestTotals {
-  total_images_assessed: number;
-  predicted_damage_count: number;
-  predicted_safe_count: number;
-  num_spatial_clusters: number;
-  clustered_damage_tiles: number;
-  ungeolocated_count: number;
-}
-
-async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const url = new URL(path, API_BASE);
-  if (!url.searchParams.has("dataset_id")) {
-    url.searchParams.set("dataset_id", activeDatasetId);
-  }
-  const res = await fetch(url.toString(), init);
-  if (!res.ok) {
-    let detail = res.statusText;
-    try {
-      const body = await res.json();
-      detail = body.detail || detail;
-    } catch {
-      // ignore body parse failure
-    }
-    throw new Error(detail);
-  }
-  return res.json();
-}
+const tiles = tilesData as unknown as Tile[];
+const zones = zonesData as unknown as ZoneSummary[];
 
 export function imageUrl(filename: string): string {
-  return `${API_BASE}/api/images/${encodeURIComponent(filename)}?dataset_id=${encodeURIComponent(activeDatasetId)}`;
+  return `/tiles/${encodeURIComponent(filename)}`;
 }
 
-export function getDatasets(): Promise<DatasetInfo[]> {
-  return apiFetch("/api/datasets");
-}
-
-export function deleteDataset(datasetId: string): Promise<{ deleted: string }> {
-  return apiFetch(`/api/datasets/${encodeURIComponent(datasetId)}`, { method: "DELETE" });
+export async function getDatasets(): Promise<DatasetInfo[]> {
+  return datasetsData as unknown as DatasetInfo[];
 }
 
 export interface DashboardMetrics {
@@ -296,16 +262,31 @@ export interface DashboardMetrics {
   avg_survivor_priority: number;
 }
 
-export function getDashboardMetrics(): Promise<DashboardMetrics> {
-  return apiFetch("/api/dashboard/metrics");
+export async function getDashboardMetrics(): Promise<DashboardMetrics> {
+  return dashboardMetricsData as DashboardMetrics;
 }
 
-export function getZones(): Promise<ZoneSummary[]> {
-  return apiFetch("/api/zones");
+export async function getZones(): Promise<ZoneSummary[]> {
+  return zones;
 }
 
-export function getZone(zoneId: number): Promise<ZoneSummary> {
-  return apiFetch(`/api/zones/${zoneId}`);
+export async function getZone(zoneId: number): Promise<ZoneSummary> {
+  const z = zones.find((zz) => zz.zone_id === zoneId);
+  if (!z) throw new Error("Zone not found");
+  return z;
+}
+
+export async function getZoneShelter(zoneId: number): Promise<ShelterResponse> {
+  const z = zones.find((zz) => zz.zone_id === zoneId);
+  return z?.shelter || { has_data: false, reason: "Shelter data unavailable." };
+}
+
+export async function getStormTrack(): Promise<StormWaypoint[]> {
+  return stormTrackData as unknown as StormWaypoint[];
+}
+
+export async function getModelAudit(): Promise<ModelAuditResponse> {
+  return modelAuditData as ModelAuditResponse;
 }
 
 // Stable unique identity for a tile. Filenames collide across class directories
@@ -315,47 +296,98 @@ export function tileKey(t: Pick<Tile, "filename" | "filepath">): string {
   return t.filepath || t.filename;
 }
 
-function dedupeTiles(tiles: Tile[]): Tile[] {
-  const seen = new Set<string>();
-  return tiles.filter((t) => {
-    const k = tileKey(t);
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
-}
-
 export async function getTiles(params?: { zone_id?: number; escalation_bucket?: string }): Promise<Tile[]> {
-  const qs = new URLSearchParams();
-  if (params?.zone_id !== undefined) qs.set("zone_id", String(params.zone_id));
-  if (params?.escalation_bucket) qs.set("escalation_bucket", params.escalation_bucket);
-  const suffix = qs.toString() ? `?${qs.toString()}` : "";
-  const tiles = await apiFetch<Tile[]>(`/api/tiles${suffix}`);
-  return dedupeTiles(tiles);
+  let result = tiles;
+  if (params?.zone_id !== undefined) result = result.filter((t) => t.zone_id === params.zone_id);
+  if (params?.escalation_bucket) result = result.filter((t) => t.escalation_bucket === params.escalation_bucket);
+  return result;
 }
 
-export function getStormContext(lon: number, lat: number): Promise<StormContext> {
-  return apiFetch(`/api/storm-context?lon=${lon}&lat=${lat}`);
+export async function getTile(filename: string): Promise<Tile> {
+  const t = tiles.find((tt) => tt.filename === filename);
+  if (!t) throw new Error("Tile not found");
+  return t;
 }
 
-export async function assessTile(opts: {
-  filename?: string;
-  threshold?: number;
-  zoneId?: number | null;
-  file?: File;
-}): Promise<AssessmentResult> {
-  const form = new FormData();
-  if (opts.filename) form.set("filename", opts.filename);
-  form.set("threshold", String(opts.threshold ?? 0.5));
-  if (opts.zoneId !== undefined && opts.zoneId !== null) form.set("zone_id", String(opts.zoneId));
-  if (opts.file) form.set("file", opts.file);
-  // /api/tiles/assess takes dataset_id as a form field (it's a POST with multipart body),
-  // not a query param, so it needs to be set explicitly here.
-  form.set("dataset_id", activeDatasetId);
-  return apiFetch("/api/tiles/assess", { method: "POST", body: form });
+/** Builds the same shape /api/tiles/assess would have, from the precomputed batch row. */
+export async function getPrecomputedAssessment(filename: string): Promise<PrecomputedAssessment> {
+  const t = await getTile(filename);
+  const urgency: ActiveSensing["urgency"] =
+    t.priority === "HIGH" ? "HIGH" : t.priority === "MEDIUM" ? "MEDIUM" : "LOW";
+  return {
+    filename: t.filename,
+    prediction: t.prediction,
+    damage_probability: t.damage_probability,
+    confidence: t.confidence,
+    model_predictions: {
+      convnext: t.model_convnext as number,
+      resnet_rso: t.model_resnet_rso as number,
+      efficientnet: t.model_efficientnet as number,
+    },
+    disagreement: {
+      agreement_level: (t.disagreement_level as string) || "UNKNOWN",
+      disagreement_std: (t.disagreement_std as number) ?? 0,
+    },
+    priority: t.priority,
+    priority_score: t.priority_score,
+    survivor_priority_score: t.survivor_priority_score as number,
+    escalation_bucket: t.escalation_bucket,
+    requires_human_review: !!t.requires_human_review,
+    coordinates: t.longitude != null && t.latitude != null ? [t.longitude, t.latitude] : null,
+    storm_context: t.storm_context || {
+      storm_name: "Harvey", has_coordinates: false, distance_to_track_km: null,
+      nearest_waypoint: null, contextual_wind_risk: "UNKNOWN",
+    },
+    gradcam_overlays: {},
+    gradcam_source_model: null,
+    gradcam_stability: null,
+    remoteclip_similarity: t.remoteclip_similarity_level
+      ? { similarity_level: t.remoteclip_similarity_level as "HIGH" | "LOW", margin: (t.remoteclip_margin as number) ?? 0 }
+      : null,
+    active_sensing: {
+      recommended_action: (t.active_sensing_action as ActiveSensing["recommended_action"]) || "NONE",
+      urgency,
+      reasons: ["Recommendation precomputed offline by the 5-model ensemble for this demo dataset."],
+    },
+    reliability: {
+      reliability_score: (t.reliability_score as number) ?? 0,
+      reliability_label: (t.reliability_label as PrecomputedReliability["reliability_label"]) || "LOW",
+    },
+    reconstruction: null,
+    vlm_explanation: null,
+    model_version: modelStatusData.model_version,
+    threshold_used: 0.5,
+    zone_id: t.zone_id,
+  };
 }
 
-export function postAuditEvent(payload: {
+// --- Local (browser-only) audit trail -------------------------------------------------
+// There is no backend to persist reviewer actions on this deployment, so Confirm / Flag /
+// Verify / Dismiss actions are logged to this browser's localStorage instead of a server
+// audit log. It is fully interactive (Model Notes still renders a live, filterable table),
+// it just doesn't survive a cleared browser or follow you to another device.
+const AUDIT_STORAGE_KEY = "strata_audit_log";
+
+function readLocalAudit(): AuditRecord[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(AUDIT_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as AuditRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalAudit(records: AuditRecord[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stringify(records));
+  } catch {
+    // storage unavailable (private mode, quota) -- the action still succeeded in-session
+  }
+}
+
+export async function postAuditEvent(payload: {
   event_type: string;
   human_decision: string;
   filename?: string | null;
@@ -366,114 +398,186 @@ export function postAuditEvent(payload: {
   priority?: string | null;
   notes?: string | null;
 }): Promise<AuditRecord> {
-  return apiFetch("/api/audit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+  const record: AuditRecord = {
+    timestamp: new Date().toISOString(),
+    event_type: payload.event_type,
+    filename: payload.filename ?? null,
+    tile_id: payload.filename ?? null,
+    zone_id: payload.zone_id ?? null,
+    damage_probability: payload.damage_probability ?? null,
+    threshold: payload.threshold ?? null,
+    model_version: payload.model_version ?? null,
+    priority: payload.priority ?? null,
+    human_decision: payload.human_decision,
+    notes: payload.notes ?? null,
+  };
+  const records = readLocalAudit();
+  records.unshift(record);
+  writeLocalAudit(records);
+  return record;
 }
 
-export function getAudit(eventType?: string): Promise<AuditRecord[]> {
-  const suffix = eventType && eventType !== "All" ? `?event_type=${encodeURIComponent(eventType)}` : "";
-  return apiFetch(`/api/audit${suffix}`);
+export async function getAudit(eventType?: string): Promise<AuditRecord[]> {
+  const records = readLocalAudit();
+  if (eventType && eventType !== "All") return records.filter((r) => r.event_type === eventType);
+  return records;
 }
 
-export function getModelStatus(): Promise<ModelStatus> {
-  return apiFetch("/api/model-status");
+export async function getModelStatus(): Promise<ModelStatus> {
+  return modelStatusData as ModelStatus;
 }
 
-export function getReport(lowBandwidth = false): Promise<ReportResponse> {
-  return apiFetch(`/api/report${lowBandwidth ? "?low_bandwidth=true" : ""}`);
-}
-
-export function getStormTrack(): Promise<StormWaypoint[]> {
-  return apiFetch("/api/storm-track");
-}
-
-export function getZoneShelter(zoneId: number): Promise<ShelterResponse> {
-  return apiFetch(`/api/zones/${zoneId}/shelter`);
-}
-
-export function getModelAudit(refresh = false): Promise<ModelAuditResponse> {
-  return apiFetch(`/api/model-audit${refresh ? "?refresh=true" : ""}`);
-}
-
-export function zoneReportUrl(zoneId: number): string {
-  return `${API_BASE}/api/zones/${zoneId}/report.pdf?dataset_id=${encodeURIComponent(activeDatasetId)}`;
-}
-
-export function reportCsvUrl(): string {
-  return `${API_BASE}/api/report/csv?dataset_id=${encodeURIComponent(activeDatasetId)}`;
-}
-
-export function reportPdfUrl(): string {
-  return `${API_BASE}/api/report/pdf?dataset_id=${encodeURIComponent(activeDatasetId)}`;
-}
-
-/**
- * Uploads images and/or zip archives for full batch assessment. Resolves to the finished
- * zip as a Blob plus whatever summary the server reported in its manifest header. Unless
- * `saveAsDataset` is explicitly false, the server also persists the results as a new
- * dataset (id/name returned here) that the rest of the site can browse via the dataset
- * switcher — the same Dashboard/Zones/Tile/Review pages Harvey uses.
- */
-export async function runBatchAssessment(opts: {
-  files: File[];
-  threshold?: number;
-  incidentName?: string;
-  datasetName?: string;
-  saveAsDataset?: boolean;
-}): Promise<{
-  blob: Blob;
-  filename: string;
-  totals: BatchManifestTotals | null;
-  datasetId: string | null;
-  datasetName: string | null;
-}> {
-  const form = new FormData();
-  opts.files.forEach((f) => form.append("files", f));
-  form.set("threshold", String(opts.threshold ?? 0.5));
-  if (opts.incidentName) form.set("incident_name", opts.incidentName);
-  if (opts.datasetName) form.set("dataset_name", opts.datasetName);
-  form.set("save_as_dataset", String(opts.saveAsDataset ?? true));
-
-  const res = await fetch(`${API_BASE}/api/batch/assess`, { method: "POST", body: form });
+export async function getReport(lowBandwidth = false): Promise<ReportResponse> {
+  const res = await fetch(`/api/situation-report${lowBandwidth ? "?low_bandwidth=true" : ""}`);
   if (!res.ok) {
     let detail = res.statusText;
     try {
       detail = (await res.json()).detail || detail;
     } catch {
-      // response body was not JSON
+      // ignore
     }
     throw new Error(detail);
   }
+  return res.json();
+}
 
-  const disposition = res.headers.get("Content-Disposition") || "";
-  const match = disposition.match(/filename=([^;]+)/);
-  let totals: BatchManifestTotals | null = null;
-  try {
-    const raw = res.headers.get("X-Manifest-Summary");
-    if (raw) totals = JSON.parse(raw);
-  } catch {
-    // header absent or malformed; the zip itself is still valid
-  }
+export function reportCsvUrl(): string {
+  return "/data/situation_report.csv";
+}
 
-  const datasetId = res.headers.get("X-Dataset-Id");
-  const rawDatasetName = res.headers.get("X-Dataset-Name");
-  let datasetName: string | null = null;
-  if (rawDatasetName) {
+// --- Live assessment (frontend/api/assess.py, a real Vercel Python Function) --------------
+// Runs the actual ConvNeXt/ResNet-50+RSP/EfficientNet ensemble on an uploaded image, live, on
+// Vercel. Response shape is a superset of PrecomputedAssessment -- reconstruction/gradcam
+// overlays/gradcam_stability are real data here instead of null/empty, and the same JSX that
+// renders a browsed Harvey tile renders a live result unchanged.
+
+export interface LiveDisagreement extends Disagreement {
+  disagreement_range: number;
+  valid_models_count: number;
+}
+
+export interface LiveReliability {
+  reliability_score: number;
+  reliability_label: "LOW" | "MEDIUM" | "HIGH";
+  tier0_score: number;
+  tier0_components: Record<string, number>;
+  tier1_score: number | null;
+  tier1_components: Record<string, number> | null;
+}
+
+export interface ReconstructionDiff {
+  original: string;
+  reconstruction: string;
+  error_heatmap: string;
+  error_overlay: string;
+  mean_error: number;
+  max_error: number;
+  damage_area_fraction: number;
+}
+
+export interface LiveAssessmentResult {
+  filename: string;
+  prediction: string;
+  damage_probability: number;
+  confidence: number;
+  model_predictions: ModelPredictions;
+  disagreement: LiveDisagreement;
+  priority: string;
+  priority_score: number;
+  survivor_priority_score: number;
+  escalation_bucket: string;
+  requires_human_review: boolean;
+  triage_reasons: string[];
+  coordinates: [number, number] | null;
+  storm_context: StormContext;
+  reconstruction: ReconstructionDiff | null;
+  gradcam_overlay: string | null;
+  gradcam_source_model: string | null;
+  gradcam_overlays: Record<string, string>;
+  gradcam_stability: GradcamStability | null;
+  remoteclip_similarity: null; // disabled on this deployment -- see frontend/api/assess.py
+  active_sensing: ActiveSensing;
+  reliability: LiveReliability;
+  vlm_explanation: null;
+  model_version: string;
+  threshold_used: number;
+  zone_id: number | null;
+}
+
+async function assessApiFetch<T>(path: string, form: FormData): Promise<T> {
+  const res = await fetch(`/api/assess${path}`, { method: "POST", body: form });
+  if (!res.ok) {
+    let detail = res.statusText;
     try {
-      datasetName = decodeURIComponent(rawDatasetName);
+      detail = (await res.json()).detail || detail;
     } catch {
-      datasetName = rawDatasetName;
+      // response body wasn't JSON
     }
+    throw new Error(detail);
   }
+  return res.json();
+}
 
-  return {
-    blob: await res.blob(),
-    filename: match ? match[1].trim() : "damage_assessment_batch.zip",
-    totals,
-    datasetId,
-    datasetName,
-  };
+export async function liveAssessTile(file: File, threshold = 0.5): Promise<LiveAssessmentResult> {
+  const form = new FormData();
+  form.set("file", file);
+  form.set("threshold", String(threshold));
+  return assessApiFetch<LiveAssessmentResult>("/tile", form);
+}
+
+export interface LiveBatchTile {
+  filename: string;
+  prediction: string;
+  damage_probability: number;
+  confidence: number;
+  priority: string;
+  priority_score: number;
+  escalation_bucket: string;
+  requires_human_review: boolean;
+  disagreement_level: string;
+  disagreement_std: number;
+  survivor_priority_score: number;
+  reliability_score: number;
+  reliability_label: string;
+  active_sensing_action: string;
+  longitude: number | null;
+  latitude: number | null;
+  zone_id: number;
+  [key: string]: unknown; // model_<name> probability columns
+}
+
+export interface LiveBatchZone {
+  zone_id: number;
+  tile_count: number;
+  damage_count: number;
+  avg_confidence: number;
+  avg_damage_probability: number;
+  min_lat: number;
+  max_lat: number;
+  min_lon: number;
+  max_lon: number;
+  centroid_lat: number;
+  centroid_lon: number;
+  escalation_auto_confirm: number;
+  escalation_needs_review: number;
+  escalation_clear: number;
+}
+
+export interface LiveBatchResponse {
+  tiles: LiveBatchTile[];
+  zones: LiveBatchZone[];
+}
+
+const MAX_LIVE_BATCH_FILES = 40;
+
+export async function liveAssessBatch(files: File[], threshold = 0.5): Promise<LiveBatchResponse> {
+  if (files.length > MAX_LIVE_BATCH_FILES) {
+    throw new Error(
+      `Keep batches to ${MAX_LIVE_BATCH_FILES} images or fewer on this hosted demo (Vercel Functions cap request bodies at 4.5MB).`
+    );
+  }
+  const form = new FormData();
+  files.forEach((f) => form.append("files", f));
+  form.set("threshold", String(threshold));
+  return assessApiFetch<LiveBatchResponse>("/batch", form);
 }

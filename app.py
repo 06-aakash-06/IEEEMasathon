@@ -22,7 +22,7 @@ from src.app_support import (
 )
 from src.intelligence.storm_context import HARVEY_TRACK
 
-st.set_page_config(page_title="Disaster Intelligence Dashboard", page_icon="🛰️", layout="wide")
+st.set_page_config(page_title="Strata — Disaster Intelligence Dashboard", page_icon="🛰️", layout="wide")
 inject_css()
 
 st.title("🛰️ Post-Disaster Satellite Damage Assessment")

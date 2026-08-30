@@ -1,0 +1,26 @@
+{
+  "has_data": true,
+  "source_model": "convnext",
+  "n_sampled": 40,
+  "n_errors": 0,
+  "uniform_baseline_fraction": 0.64,
+  "mean_border_energy_excess": -0.0263,
+  "pct_border_heavy_tiles": 32.5,
+  "flagged": true,
+  "flag_message": "\u26a0 POTENTIAL SPURIOUS CORRELATION: 32% of sampled damage-predicted tiles show Grad-CAM attention concentrated in the image border ring rather than the tile center (cloud shadows, tiling seams, or edge artifacts are common causes) -- recommend a human review of these examples before trusting them at face value.",
+  "flagged_tile_examples": [
+    "-95.631251_29.858377.jpeg",
+    "-95.640741_29.774732.jpeg",
+    "-95.614139_29.759452000000003.jpeg",
+    "-95.62903_29.770861.jpeg",
+    "-95.080244_30.029604.jpeg",
+    "-95.621659_29.782803.jpeg",
+    "-95.627966_29.858345.jpeg",
+    "-95.615748_29.763503000000004.jpeg",
+    "-95.644019_29.837515999999997.jpeg",
+    "-95.587059_29.756239.jpeg"
+  ],
+  "border_ring_fraction": 0.2,
+  "tile_flag_excess_threshold": 0.12,
+  "dataset_flag_threshold": 0.25
+}

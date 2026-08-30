@@ -1,4 +1,4 @@
-# 🛰️ Post-Disaster Satellite Damage Assessment & Disaster Intelligence System
+# 🛰️ Strata — Post-Disaster Satellite Damage Assessment & Disaster Intelligence System
 
 An end-to-end, decision-support machine learning system for rapid post-disaster damage triage from satellite and aerial imagery.
 

@@ -1,0 +1,2132 @@
+[
+  {
+    "datetime": "2017-08-16 06:00",
+    "lat": 13.7,
+    "lon": -45.8,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1013,
+    "cat": 0,
+    "status": "LO",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-16 12:00",
+    "lat": 13.7,
+    "lon": -47.4,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1010,
+    "cat": 0,
+    "status": "LO",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-16 18:00",
+    "lat": 13.6,
+    "lon": -49.0,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1009,
+    "cat": 0,
+    "status": "LO",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-17 00:00",
+    "lat": 13.6,
+    "lon": -50.6,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1010,
+    "cat": 0,
+    "status": "LO",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-17 06:00",
+    "lat": 13.4,
+    "lon": -52.0,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1008,
+    "cat": 0,
+    "status": "TD",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-17 12:00",
+    "lat": 13.1,
+    "lon": -53.4,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 1008,
+    "cat": 0,
+    "status": "TD",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-17 18:00",
+    "lat": 13.0,
+    "lon": -55.0,
+    "wind_mph": 40,
+    "wind_kt": 35,
+    "pressure_mb": 1004,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 30,
+        "se": 0,
+        "sw": 0,
+        "nw": 30
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-18 00:00",
+    "lat": 13.0,
+    "lon": -56.6,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 1003,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 50,
+        "se": 0,
+        "sw": 0,
+        "nw": 50
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-18 06:00",
+    "lat": 13.0,
+    "lon": -58.4,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 1004,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 50,
+        "se": 0,
+        "sw": 0,
+        "nw": 50
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-18 10:00",
+    "lat": 13.1,
+    "lon": -59.6,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 1004,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 50,
+        "se": 0,
+        "sw": 0,
+        "nw": 50
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-18 12:00",
+    "lat": 13.1,
+    "lon": -60.3,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 1004,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 60,
+        "se": 0,
+        "sw": 0,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-18 15:00",
+    "lat": 13.2,
+    "lon": -61.2,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 1004,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 60,
+        "se": 0,
+        "sw": 0,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-18 18:00",
+    "lat": 13.2,
+    "lon": -62.2,
+    "wind_mph": 40,
+    "wind_kt": 35,
+    "pressure_mb": 1005,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 60,
+        "se": 0,
+        "sw": 0,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-19 00:00",
+    "lat": 13.4,
+    "lon": -64.0,
+    "wind_mph": 40,
+    "wind_kt": 35,
+    "pressure_mb": 1005,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 60,
+        "se": 0,
+        "sw": 0,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-19 06:00",
+    "lat": 13.5,
+    "lon": -65.7,
+    "wind_mph": 40,
+    "wind_kt": 35,
+    "pressure_mb": 1005,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 60,
+        "se": 0,
+        "sw": 0,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-19 12:00",
+    "lat": 13.7,
+    "lon": -67.5,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 1006,
+    "cat": 0,
+    "status": "TD",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-19 18:00",
+    "lat": 13.8,
+    "lon": -69.2,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 1007,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-20 00:00",
+    "lat": 14.0,
+    "lon": -71.0,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 1007,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-20 06:00",
+    "lat": 14.2,
+    "lon": -72.9,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 1007,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-20 12:00",
+    "lat": 14.4,
+    "lon": -75.0,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 1006,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-20 18:00",
+    "lat": 14.7,
+    "lon": -76.8,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 1007,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-21 00:00",
+    "lat": 15.1,
+    "lon": -78.6,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1007,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-21 06:00",
+    "lat": 15.7,
+    "lon": -80.5,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1008,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-21 12:00",
+    "lat": 16.4,
+    "lon": -82.5,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1008,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-21 18:00",
+    "lat": 17.3,
+    "lon": -84.6,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1008,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-22 00:00",
+    "lat": 18.0,
+    "lon": -86.4,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1008,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-22 06:00",
+    "lat": 18.6,
+    "lon": -87.8,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1009,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-22 12:00",
+    "lat": 19.4,
+    "lon": -88.8,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1010,
+    "cat": 0,
+    "status": "WV",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-22 18:00",
+    "lat": 20.0,
+    "lon": -89.7,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1010,
+    "cat": 0,
+    "status": "LO",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-23 00:00",
+    "lat": 20.5,
+    "lon": -90.7,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1009,
+    "cat": 0,
+    "status": "LO",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-23 06:00",
+    "lat": 20.9,
+    "lon": -91.6,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1008,
+    "cat": 0,
+    "status": "LO",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-23 12:00",
+    "lat": 21.4,
+    "lon": -92.3,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 1006,
+    "cat": 0,
+    "status": "TD",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-23 18:00",
+    "lat": 21.6,
+    "lon": -92.4,
+    "wind_mph": 40,
+    "wind_kt": 35,
+    "pressure_mb": 1005,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 60,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-24 00:00",
+    "lat": 22.0,
+    "lon": -92.5,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 1003,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 70,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-24 06:00",
+    "lat": 22.8,
+    "lon": -92.6,
+    "wind_mph": 58,
+    "wind_kt": 50,
+    "pressure_mb": 997,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 80,
+        "se": 0,
+        "sw": 0,
+        "nw": 50
+      },
+      "r50": {
+        "ne": 30,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-24 12:00",
+    "lat": 23.7,
+    "lon": -93.1,
+    "wind_mph": 69,
+    "wind_kt": 60,
+    "pressure_mb": 986,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 80,
+        "se": 30,
+        "sw": 20,
+        "nw": 50
+      },
+      "r50": {
+        "ne": 30,
+        "se": 10,
+        "sw": 0,
+        "nw": 20
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-24 18:00",
+    "lat": 24.4,
+    "lon": -93.6,
+    "wind_mph": 81,
+    "wind_kt": 70,
+    "pressure_mb": 978,
+    "cat": 1,
+    "status": "HU",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 80,
+        "se": 40,
+        "sw": 30,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 30,
+        "se": 20,
+        "sw": 20,
+        "nw": 30
+      },
+      "r64": {
+        "ne": 20,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-25 00:00",
+    "lat": 25.0,
+    "lon": -94.4,
+    "wind_mph": 92,
+    "wind_kt": 80,
+    "pressure_mb": 973,
+    "cat": 1,
+    "status": "HU",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 90,
+        "se": 50,
+        "sw": 40,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 30,
+        "se": 20,
+        "sw": 20,
+        "nw": 30
+      },
+      "r64": {
+        "ne": 20,
+        "se": 10,
+        "sw": 10,
+        "nw": 10
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-25 06:00",
+    "lat": 25.6,
+    "lon": -95.1,
+    "wind_mph": 104,
+    "wind_kt": 90,
+    "pressure_mb": 966,
+    "cat": 2,
+    "status": "HU",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 120,
+        "se": 50,
+        "sw": 40,
+        "nw": 90
+      },
+      "r50": {
+        "ne": 30,
+        "se": 30,
+        "sw": 20,
+        "nw": 30
+      },
+      "r64": {
+        "ne": 20,
+        "se": 20,
+        "sw": 10,
+        "nw": 20
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-25 12:00",
+    "lat": 26.3,
+    "lon": -95.8,
+    "wind_mph": 109,
+    "wind_kt": 95,
+    "pressure_mb": 949,
+    "cat": 2,
+    "status": "HU",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 120,
+        "se": 90,
+        "sw": 80,
+        "nw": 100
+      },
+      "r50": {
+        "ne": 50,
+        "se": 40,
+        "sw": 40,
+        "nw": 30
+      },
+      "r64": {
+        "ne": 30,
+        "se": 20,
+        "sw": 10,
+        "nw": 20
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-25 18:00",
+    "lat": 27.1,
+    "lon": -96.3,
+    "wind_mph": 121,
+    "wind_kt": 105,
+    "pressure_mb": 943,
+    "cat": 3,
+    "status": "HU",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 120,
+        "se": 90,
+        "sw": 80,
+        "nw": 100
+      },
+      "r50": {
+        "ne": 50,
+        "se": 40,
+        "sw": 40,
+        "nw": 40
+      },
+      "r64": {
+        "ne": 30,
+        "se": 25,
+        "sw": 20,
+        "nw": 25
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-26 00:00",
+    "lat": 27.8,
+    "lon": -96.8,
+    "wind_mph": 132,
+    "wind_kt": 115,
+    "pressure_mb": 941,
+    "cat": 4,
+    "status": "HU",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 120,
+        "se": 90,
+        "sw": 80,
+        "nw": 70
+      },
+      "r50": {
+        "ne": 60,
+        "se": 40,
+        "sw": 40,
+        "nw": 40
+      },
+      "r64": {
+        "ne": 35,
+        "se": 25,
+        "sw": 20,
+        "nw": 25
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-26 03:00",
+    "lat": 28.0,
+    "lon": -96.9,
+    "wind_mph": 132,
+    "wind_kt": 115,
+    "pressure_mb": 937,
+    "cat": 4,
+    "status": "HU",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 120,
+        "se": 90,
+        "sw": 80,
+        "nw": 70
+      },
+      "r50": {
+        "ne": 60,
+        "se": 40,
+        "sw": 40,
+        "nw": 40
+      },
+      "r64": {
+        "ne": 35,
+        "se": 25,
+        "sw": 20,
+        "nw": 25
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-26 06:00",
+    "lat": 28.2,
+    "lon": -97.1,
+    "wind_mph": 121,
+    "wind_kt": 105,
+    "pressure_mb": 948,
+    "cat": 3,
+    "status": "HU",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 120,
+        "se": 100,
+        "sw": 70,
+        "nw": 70
+      },
+      "r50": {
+        "ne": 50,
+        "se": 50,
+        "sw": 30,
+        "nw": 40
+      },
+      "r64": {
+        "ne": 30,
+        "se": 25,
+        "sw": 20,
+        "nw": 25
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-26 12:00",
+    "lat": 28.7,
+    "lon": -97.3,
+    "wind_mph": 75,
+    "wind_kt": 65,
+    "pressure_mb": 978,
+    "cat": 1,
+    "status": "HU",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 120,
+        "se": 100,
+        "sw": 70,
+        "nw": 70
+      },
+      "r50": {
+        "ne": 50,
+        "se": 50,
+        "sw": 30,
+        "nw": 40
+      },
+      "r64": {
+        "ne": 25,
+        "se": 20,
+        "sw": 15,
+        "nw": 20
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-26 18:00",
+    "lat": 29.0,
+    "lon": -97.5,
+    "wind_mph": 58,
+    "wind_kt": 50,
+    "pressure_mb": 991,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 75,
+        "se": 100,
+        "sw": 30,
+        "nw": 50
+      },
+      "r50": {
+        "ne": 40,
+        "se": 40,
+        "sw": 20,
+        "nw": 30
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-27 00:00",
+    "lat": 29.2,
+    "lon": -97.4,
+    "wind_mph": 52,
+    "wind_kt": 45,
+    "pressure_mb": 995,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 50,
+        "se": 100,
+        "sw": 30,
+        "nw": 50
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-27 06:00",
+    "lat": 29.3,
+    "lon": -97.6,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 998,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 50,
+        "se": 100,
+        "sw": 30,
+        "nw": 50
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-27 12:00",
+    "lat": 29.1,
+    "lon": -97.5,
+    "wind_mph": 40,
+    "wind_kt": 35,
+    "pressure_mb": 998,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 150,
+        "se": 60,
+        "sw": 0,
+        "nw": 30
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-27 18:00",
+    "lat": 29.0,
+    "lon": -97.2,
+    "wind_mph": 40,
+    "wind_kt": 35,
+    "pressure_mb": 998,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 120,
+        "se": 60,
+        "sw": 30,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-28 00:00",
+    "lat": 28.8,
+    "lon": -96.8,
+    "wind_mph": 40,
+    "wind_kt": 35,
+    "pressure_mb": 997,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 120,
+        "se": 60,
+        "sw": 30,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-28 06:00",
+    "lat": 28.6,
+    "lon": -96.5,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 997,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 150,
+        "se": 150,
+        "sw": 30,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-28 12:00",
+    "lat": 28.5,
+    "lon": -96.2,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 997,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 150,
+        "se": 150,
+        "sw": 30,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-28 18:00",
+    "lat": 28.4,
+    "lon": -95.9,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 997,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 150,
+        "se": 150,
+        "sw": 60,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-29 00:00",
+    "lat": 28.2,
+    "lon": -95.4,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 996,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 150,
+        "se": 150,
+        "sw": 60,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-29 06:00",
+    "lat": 28.1,
+    "lon": -95.0,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 996,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 150,
+        "se": 150,
+        "sw": 60,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-29 12:00",
+    "lat": 28.2,
+    "lon": -94.6,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 995,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 140,
+        "se": 140,
+        "sw": 60,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-29 18:00",
+    "lat": 28.5,
+    "lon": -94.2,
+    "wind_mph": 52,
+    "wind_kt": 45,
+    "pressure_mb": 993,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 100,
+        "se": 140,
+        "sw": 60,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-30 00:00",
+    "lat": 28.9,
+    "lon": -93.8,
+    "wind_mph": 52,
+    "wind_kt": 45,
+    "pressure_mb": 994,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 100,
+        "se": 140,
+        "sw": 60,
+        "nw": 60
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-30 06:00",
+    "lat": 29.4,
+    "lon": -93.6,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 990,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 70,
+        "se": 70,
+        "sw": 70,
+        "nw": 70
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-30 08:00",
+    "lat": 29.8,
+    "lon": -93.5,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 991,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 60,
+        "se": 60,
+        "sw": 70,
+        "nw": 70
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-30 12:00",
+    "lat": 30.1,
+    "lon": -93.4,
+    "wind_mph": 46,
+    "wind_kt": 40,
+    "pressure_mb": 992,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 40,
+        "se": 60,
+        "sw": 70,
+        "nw": 40
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-30 18:00",
+    "lat": 30.6,
+    "lon": -93.1,
+    "wind_mph": 40,
+    "wind_kt": 35,
+    "pressure_mb": 996,
+    "cat": 0,
+    "status": "TS",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 60,
+        "sw": 70,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-31 00:00",
+    "lat": 31.3,
+    "lon": -92.6,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 998,
+    "cat": 0,
+    "status": "TD",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-31 06:00",
+    "lat": 31.9,
+    "lon": -92.2,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 999,
+    "cat": 0,
+    "status": "TD",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-31 12:00",
+    "lat": 32.5,
+    "lon": -91.7,
+    "wind_mph": 23,
+    "wind_kt": 20,
+    "pressure_mb": 1001,
+    "cat": 0,
+    "status": "TD",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-08-31 18:00",
+    "lat": 33.4,
+    "lon": -90.9,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1001,
+    "cat": 0,
+    "status": "TD",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-09-01 00:00",
+    "lat": 34.1,
+    "lon": -89.6,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 1000,
+    "cat": 0,
+    "status": "TD",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-09-01 06:00",
+    "lat": 34.9,
+    "lon": -88.2,
+    "wind_mph": 35,
+    "wind_kt": 30,
+    "pressure_mb": 1002,
+    "cat": 0,
+    "status": "EX",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-09-01 12:00",
+    "lat": 36.0,
+    "lon": -87.1,
+    "wind_mph": 29,
+    "wind_kt": 25,
+    "pressure_mb": 1002,
+    "cat": 0,
+    "status": "EX",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  },
+  {
+    "datetime": "2017-09-01 18:00",
+    "lat": 36.5,
+    "lon": -86.4,
+    "wind_mph": 23,
+    "wind_kt": 20,
+    "pressure_mb": 1004,
+    "cat": 0,
+    "status": "EX",
+    "wind_radii_nm": {
+      "r34": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r50": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      },
+      "r64": {
+        "ne": 0,
+        "se": 0,
+        "sw": 0,
+        "nw": 0
+      }
+    }
+  }
+]

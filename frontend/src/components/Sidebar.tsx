@@ -24,9 +24,9 @@ export default function Sidebar() {
     <aside className="sidebar">
       <div style={{ marginBottom: 32 }}>
         <div className="font-semibold" style={{ fontSize: 16, letterSpacing: "-0.01em" }}>
-          Damage Assessment
+          Strata
         </div>
-        <div className="text-sm text-muted mt-1">Hurricane Harvey · Gulf Coast</div>
+        <div className="text-sm text-muted mt-1">Disaster Damage Triage</div>
       </div>
 
       <div style={{ marginBottom: 32 }}>

@@ -1,0 +1,15 @@
+{
+  "total_images_assessed": 440,
+  "predicted_damage_count": 282,
+  "predicted_safe_count": 158,
+  "high_priority_count": 273,
+  "medium_priority_count": 19,
+  "low_priority_count": 148,
+  "num_spatial_clusters": 17,
+  "clustered_damage_tiles": 227,
+  "avg_survivor_priority": 0.4375077272727273,
+  "geographic_footprint": "28.372\u201330.794 lat, -97.000\u2013-93.604 lon (440 geolocated tiles)",
+  "ungeolocated_count": 0,
+  "incident_name": null,
+  "storm_name": "Harvey"
+}

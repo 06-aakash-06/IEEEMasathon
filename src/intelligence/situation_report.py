@@ -80,7 +80,7 @@ def generate_situation_report(data: Dict[str, Any]) -> str:
         if ungeolocated else ""
     )
 
-    report = f"""# Disaster Intelligence Situation Report: {incident_name}
+    report = f"""# Strata Situation Report: {incident_name}
 
 **Generated At**: {now_str}
 **Report Type**: Post-Disaster Satellite Damage Triage & Multi-Model Vision Synthesis

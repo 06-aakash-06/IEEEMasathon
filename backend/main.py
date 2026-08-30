@@ -42,7 +42,7 @@ from src.intelligence.batch_export import build_batch_export
 from src.inference.ingest import geographic_footprint, extract_zip_images
 from src.intelligence import datasets as ds
 
-app = FastAPI(title="Disaster Intelligence API")
+app = FastAPI(title="Strata API")
 
 # Enable CORS for Next.js frontend
 app.add_middleware(

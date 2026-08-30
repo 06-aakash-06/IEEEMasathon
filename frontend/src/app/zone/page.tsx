@@ -3,8 +3,8 @@
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
-  getZones, getZone, getTiles, getStormContext, getZoneShelter,
-  imageUrl, tileKey, zoneReportUrl, ZoneSummary, Tile, StormContext, ShelterResponse,
+  getZones, getZone, getTiles, getZoneShelter,
+  imageUrl, tileKey, ZoneSummary, Tile, StormContext, ShelterResponse,
 } from "@/lib/api";
 import { useDataset } from "@/lib/dataset-context";
 import Select from "@/components/Select";
@@ -46,12 +46,7 @@ function ZoneContent() {
       .then(async ([z, t]) => {
         if (!active) return;
         setFetched({ id: idParam, zone: z, tiles: t, error: null });
-        try {
-          const ctx = await getStormContext(z.centroid_lon, z.centroid_lat);
-          if (active) setStorm(ctx);
-        } catch {
-          if (active) setStorm(null);
-        }
+        setStorm(z.storm_context || null);
         getZoneShelter(zoneId)
           .then((s) => { if (active) setShelterState({ id: idParam, res: s }); })
           .catch(() => { if (active) setShelterState({ id: idParam, res: { has_data: false, reason: "Shelter lookup failed." } }); });
@@ -108,16 +103,11 @@ function ZoneContent() {
 
   return (
     <div>
-      <header className="page-header flex justify-between items-baseline gap-3">
-        <div>
-          <h1>Zone {zone.zone_id}</h1>
-          <p className="text-muted mt-1">
-            {zone.tile_count.toLocaleString()} tiles clustered at ({zone.centroid_lat.toFixed(3)}, {zone.centroid_lon.toFixed(3)})
-          </p>
-        </div>
-        <a className="btn btn-ghost" href={zoneReportUrl(zone.zone_id)} style={{ flexShrink: 0 }}>
-          Export zone report
-        </a>
+      <header className="page-header">
+        <h1>Zone {zone.zone_id}</h1>
+        <p className="text-muted mt-1">
+          {zone.tile_count.toLocaleString()} tiles clustered at ({zone.centroid_lat.toFixed(3)}, {zone.centroid_lon.toFixed(3)})
+        </p>
       </header>
 
       <section className="section">
