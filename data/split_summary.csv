@@ -1,4 +1,4 @@
 split,number_of_images,number_of_unique_coordinates,damage_count,no_damage_count,damage_percentage,no_damage_percentage,number_of_duplicate_hashes,number_of_coordinate_groups
-train,14695,9945,9797,4898,66.67,33.33,0,9945
+train,14694,9945,9797,4897,66.67,33.33,0,9945
 validation,3150,2132,2100,1050,66.67,33.33,0,2132
 test,3148,2130,2099,1049,66.68,33.32,0,2130

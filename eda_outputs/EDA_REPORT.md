@@ -1,4 +1,6 @@
 # Exploratory Data Analysis & Preprocessing Design Report
+
+> Historical analysis. The committed manifest contains 20,992 tiles (14,694 train, 3,150 validation, 3,148 test) and 14,207 coordinate groups. Earlier counts below are preserved as recorded. The manifest has 4,897 undamaged training rows and 6,785 paired coordinate groups, each one lower than the historical report. Recorded hashes and exact coordinate groups remain disjoint across partitions. Raw image files are required to recheck source hashes.
 ## Computer Vision for Hurricane Damage Detection from Satellite Imagery
 
 **Date**: 2026-08-29  
@@ -219,16 +221,16 @@ The eventual modeling pipeline must report:
 
 | File / Artifact | Description |
 | :--- | :--- |
-| [`eda_hurricane_damage.ipynb`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/eda_hurricane_damage.ipynb) | Complete, self-contained, reproducible EDA Jupyter Notebook. |
-| [`src/dataset_inspector.py`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/src/dataset_inspector.py) | Recursive dataset scanner and metadata extractor module. |
-| [`src/duplicate_analyzer.py`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/src/duplicate_analyzer.py) | SHA256 exact hashing, dHash perceptual hashing, and leakage matrix module. |
-| [`src/image_quality.py`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/src/image_quality.py) | Laplacian variance blur metric and color statistical calculator. |
-| [`src/preprocessing_pipeline.py`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/src/preprocessing_pipeline.py) | PyTorch Dataset, Group-Aware Split generator, and class-weighting utilities. |
-| [`eda_outputs/01_class_split_distribution.png`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/eda_outputs/01_class_split_distribution.png) | Class and split count distributions and imbalance ratios. |
-| [`eda_outputs/02_sample_images_grid.png`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/eda_outputs/02_sample_images_grid.png) | Representative visual sample grid for damage and no_damage classes. |
-| [`eda_outputs/03_channel_and_pixel_distributions.png`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/eda_outputs/03_channel_and_pixel_distributions.png) | RGB histograms, luminance, contrast, and saturation KDE plots. |
-| [`eda_outputs/04_image_quality_blur_analysis.png`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/eda_outputs/04_image_quality_blur_analysis.png) | Laplacian variance distributions and sharpness diagnostic plots. |
-| [`eda_outputs/05_spatial_geographical_distribution.png`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/eda_outputs/05_spatial_geographical_distribution.png) | Texas Gulf Coast geographic scatter map of satellite tiles. |
-| [`eda_outputs/06_duplicate_and_leakage_graph.png`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/eda_outputs/06_duplicate_and_leakage_graph.png) | Cross-split SHA256 and coordinate overlap heatmaps revealing data leakage. |
-| [`eda_outputs/07_paired_coordinates_comparison.png`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/eda_outputs/07_paired_coordinates_comparison.png) | Pre- vs Post-disaster visual comparison of identical coordinate locations. |
-| [`eda_outputs/dataset_analysis.csv`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/eda_outputs/dataset_analysis.csv) | Complete 23,000-row tabular dataset with all extracted metrics. |
+| [`eda_hurricane_damage.ipynb`](../eda_hurricane_damage.ipynb) | Complete, self-contained, reproducible EDA Jupyter Notebook. |
+| [`src/dataset_inspector.py`](../src/dataset_inspector.py) | Recursive dataset scanner and metadata extractor module. |
+| [`src/duplicate_analyzer.py`](../src/duplicate_analyzer.py) | SHA256 exact hashing, dHash perceptual hashing, and leakage matrix module. |
+| [`src/image_quality.py`](../src/image_quality.py) | Laplacian variance blur metric and color statistical calculator. |
+| [`src/preprocessing_pipeline.py`](../src/preprocessing_pipeline.py) | PyTorch Dataset, Group-Aware Split generator, and class-weighting utilities. |
+| [`eda_outputs/01_class_split_distribution.png`](01_class_split_distribution.png) | Class and split count distributions and imbalance ratios. |
+| [`eda_outputs/02_sample_images_grid.png`](02_sample_images_grid.png) | Representative visual sample grid for damage and no_damage classes. |
+| [`eda_outputs/03_channel_and_pixel_distributions.png`](03_channel_and_pixel_distributions.png) | RGB histograms, luminance, contrast, and saturation KDE plots. |
+| [`eda_outputs/04_image_quality_blur_analysis.png`](04_image_quality_blur_analysis.png) | Laplacian variance distributions and sharpness diagnostic plots. |
+| [`eda_outputs/05_spatial_geographical_distribution.png`](05_spatial_geographical_distribution.png) | Texas Gulf Coast geographic scatter map of satellite tiles. |
+| [`eda_outputs/06_duplicate_and_leakage_graph.png`](06_duplicate_and_leakage_graph.png) | Cross-split SHA256 and coordinate overlap heatmaps revealing data leakage. |
+| [`eda_outputs/07_paired_coordinates_comparison.png`](07_paired_coordinates_comparison.png) | Pre- vs Post-disaster visual comparison of identical coordinate locations. |
+| [`eda_outputs/dataset_analysis.csv`] (historical generated output, untracked) | Complete 23,000-row tabular dataset with all extracted metrics. |

@@ -1,206 +1,117 @@
-# 🛰️ Strata — Post-Disaster Satellite Damage Assessment & Disaster Intelligence System
+# Strata
 
-An end-to-end, decision-support machine learning system for rapid post-disaster damage triage from satellite and aerial imagery.
+**First place at IEEE MASATHON, a national AI hackathon.**
 
----
+After a hurricane, response teams need to decide which areas to inspect first while imagery and field reports are still incomplete. Strata turns aerial imagery into a map of predicted damage, groups nearby flagged tiles into inspection zones, and gives reviewers model scores and visual explanations for individual tiles.
 
-## 🌪️ 1. Problem & Operational Context
+- **Data integrity.** Rebuilt a Hurricane Harvey dataset split around 14,207 coordinate groups after the original test folder was found to overlap substantially with training data. The committed manifest contains 20,992 tiles with zero cross-split overlap in recorded hashes or coordinate groups.
+- **Model evaluation.** The strongest individual model, ConvNeXt-Tiny, recorded **99.69% damage F1 on 3,150 validation tiles**. The three-model ensemble recorded **98.64% accuracy on a 440-tile validation demo subset**.
+- **Decision support.** Reviewers can inspect model disagreement, compare Grad-CAM overlays, and see when the system recommends collecting better imagery.
 
-Following catastrophic events such as hurricanes, tornadoes, and floods, emergency response agencies (such as FEMA, civil defense, and Search-and-Rescue units) require rapid, reliable damage assessment across thousands of square kilometers. 
+## Explore the application
 
-Existing approaches often treat computer vision as a simple binary classification problem (`image → CNN → damage/no_damage`), which fails in production because:
-1. **Uncalibrated confidence** leads to over-triaging or missed catastrophic failures.
-2. **Lack of interpretability** prevents human specialists from trusting automated outputs.
-3. **Isolated tile predictions** ignore geographic damage clustering and meteorological storm context.
-4. **Data leakage and spatial contamination** in naive training splits create false confidence in laboratory metrics.
+Run the Next.js app locally to browse a precomputed Hurricane Harvey case study. The overview links to mapped zones, tile assessments, a review queue, and a situation report. The repository includes the [saved demo predictions](frontend/public/data/situation_report.csv), [report summary](frontend/src/data/report-data.json), and [10-image upload sample](demo_batch_10_images.zip). A verified public deployment URL is currently unavailable.
 
-This system replaces the standard black-box classifier with a complete **Disaster Intelligence & Decision-Support System**.
+The figure below is an existing dataset analysis visualization.
 
----
+![Hurricane Harvey tile locations across the Texas Gulf Coast](eda_outputs/05_spatial_geographical_distribution.png)
 
-## 🏛️ 2. System Architecture
+## Architecture
 
-```
-                                 SATELLITE IMAGE TILE
-                                          │
-                                          ▼
-                         ┌─────────────────────────────────┐
-                         │   LEAK-FREE PREPROCESSING       │
-                         │   • Dihedral D4 Augmentations   │
-                         │   • Train-Partition Normalization│
-                         └────────────────┬────────────────┘
-                                          │
-                                          ▼
-                         ┌─────────────────────────────────┐
-                         │   MULTI-MODEL VISION ENSEMBLE   │
-                         │   • ConvNeXt-Tiny (ImageNet)    │
-                         │   • ResNet-50 (Remote Sensing)  │
-                         │   • EfficientNet-B0 (Fast)      │
-                         │   • RemoteCLIP (Foundation)     │
-                         │   • VLM (Visual Reasoning Cues) │
-                         └────────────────┬────────────────┘
-                                          │
-                                          ▼
-                         ┌─────────────────────────────────┐
-                         │   CALIBRATION & DISAGREEMENT    │
-                         │   • Platt / Temperature Scaling │
-                         │   • Multi-Model Disagreement Std│
-                         └────────────────┬────────────────┘
-                                          │
-                                          ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                              DISASTER INTELLIGENCE LAYER                                │
-│                                                                                        │
-│  • Calibrated Damage Probability [0.0 - 1.0]                                           │
-│  • AI Triage Priority Scoring (🔴 HIGH / 🟡 MEDIUM / 🟢 LOW)                          │
-│  • Epistemic Model Disagreement (Triggers Human Review)                                │
-│  • Geographic Coordinate Aggregation & Spatial Damage Clustering (DBSCAN)              │
-│  • Meteorological Storm Track Proximity (Hurricane Harvey Best Track Overlay)          │
-│  • Grad-CAM Visual Roof & Flood Anomaly Heatmaps                                       │
-│  • Deterministic Disaster Situation Reports                                            │
-└─────────────────────────────────────────┬──────────────────────────────────────────────┘
-                                          │
-                                          ▼
-                         ┌─────────────────────────────────┐
-                         │   STREAMLIT DECISION DASHBOARD  │
-                         │   & HUMAN-IN-THE-LOOP QUEUE     │
-                         └─────────────────────────────────┘
+```mermaid
+flowchart LR
+    A[Image tile] --> B[Resize and normalize]
+    B --> C[ConvNeXt, ResNet-50, EfficientNet]
+    C --> D[Weighted damage score]
+    C --> E[Disagreement and Grad-CAM]
+    B --> F[Optional RemoteCLIP similarity]
+    A --> G[Optional reconstruction and SSIM residual]
+    D --> H[Triage and review]
+    E --> H
+    F --> H
+    I[Coordinates and Harvey storm track] --> J[DBSCAN zones and storm context]
+    H --> J
+    H --> K[Next.js tile inspection]
+    G --> K
+    J --> L[Map and situation report]
 ```
 
----
+The inference layer renormalizes the weights of available voting models. The tracked demo uses ConvNeXt-Tiny, ResNet-50 and EfficientNet-B0, with relative weights of 0.35, 0.25 and 0.25. The ResNet wrapper accepts external remote-sensing weights. The training CLI defaults to ImageNet initialization, and the saved metrics do not establish remote-sensing pretraining. Logistic regression and LightGBM stacking and post-hoc calibration are implemented as optional paths. The saved demo uses weighted averaging with calibration disabled. See the [model snapshot](frontend/src/data/model-status.json) and [capability status](FEATURE_STATUS.md).
 
-## 📦 3. Dataset & Zero-Leakage Split Methodology
+### Counterfactual reconstruction
 
-The dataset comprises **20,993 verified satellite tiles** across the Texas Gulf Coast during **Hurricane Harvey (2017)**.
+A convolutional autoencoder with an 8 × 8 spatial bottleneck reconstructs 128 × 128 RGB tiles. The training script selects undamaged training tiles, optimizes a weighted SSIM and MSE loss, selects a checkpoint using undamaged validation tiles, and can print a damaged-versus-undamaged residual comparison. With compatible weights, the tile interface shows the original image, an expected-intact reconstruction, and a local SSIM dissimilarity overlay. The overlay highlights reconstruction errors for inspection and has no effect on the classifier vote or escalation rules.
 
-### Remediation of Spatial & Duplicate Leakage:
-- **Exclusion of Contaminated Split**: `archive/test/` was discovered to contain 53.95% duplicate overlap with training pools and was permanently excluded.
-- **Coordinate Group Integrity**: 14,207 geographic locations were partitioned as indivisible atomic units. Images of the exact same property (pre- and post-disaster) NEVER cross partitions.
-- **Leak-Free Partitions (Seed 42)**:
-  - **Training**: 14,695 tiles (70.0%) — 9,945 coordinate groups
-  - **Validation**: 3,150 tiles (15.0%) — 2,132 coordinate groups
-  - **Test**: 3,148 tiles (15.0%) — 2,130 coordinate groups
-  - **Mathematical Proof**: $\text{Train} \cap \text{Val} = \emptyset, \quad \text{Train} \cap \text{Test} = \emptyset, \quad \text{Val} \cap \text{Test} = \emptyset$.
+GitHub contains the [training script](scripts/train_autoencoder.py) and [residual explainer](src/explainability/reconstruction.py). Training completion, residual separation and localization quality remain unverified. The per-tile normalized overlay and its area statistic are relative reconstruction-error summaries. Reliable damage segmentation or recovery of the actual pre-storm scene would require separate validation.
 
-> [!NOTE]
-> **Dataset Availability**: The raw imagery dataset (`archive/`) is not tracked in this Git repository due to size constraints. Users should supply their local dataset archive and run `scripts/prepare_data.py` to verify partitions.
+### Dataset integrity
 
----
+The historical audit reports that 1,079 of 2,000 tiles in the original test folder matched files in the original training folder byte for byte. The remediation excluded that test folder, deduplicated the remaining pool by SHA-256 and assigned exact coordinate groups together, stratifying by group label composition with seed 42.
 
-## 🧠 4. Multi-Model Vision Strategy
+| Partition | Tiles |
+| --- | ---: |
+| Train | 14,694 |
+| Validation | 3,150 |
+| Test | 3,148 |
+| Total | 20,992 |
 
-Rather than relying on a single architecture, the ensemble synthesizes complementary model families:
+The [committed manifest](data/clean_dataset.csv) contains 20,992 distinct recorded hashes and 14,207 coordinate groups. Both identifiers are disjoint across partitions. The [historical audit](data/leakage_audit.md) explains the one-row discrepancy with the original report. The raw archive is absent, so the published metadata checks cannot independently establish the original duplicate rate or rule out near-duplicates, overlapping footprints and regional correlations.
 
-1. **ConvNeXt-Tiny**: Modern hierarchical ConvNet capturing fine-grained structural roof damage.
-2. **ResNet-50 (Remote Sensing)**: Proven residual architecture with aerial domain representation.
-3. **EfficientNet-B0**: High-recall, low-latency mobile backbone.
-4. **RemoteCLIP**: Satellite vision-language foundation model generating dense 512-dim visual embeddings.
-5. **VLM Expert Signal**: Auxiliary visual reasoning cues for structural anomalies.
+### Evaluation
 
----
+| Individual CNN | Validation accuracy | Damage F1 | Damage recall |
+| --- | ---: | ---: | ---: |
+| [ConvNeXt-Tiny](experiments/results/convnext_best.json) | 99.59% | 99.69% | 99.57% |
+| [ResNet-50](experiments/results/resnet_rso_best.json) | 96.25% | 97.21% | 97.71% |
+| [EfficientNet-B0](experiments/results/efficientnet_best.json) | 99.33% | 99.50% | 99.38% |
 
-## 🔬 5. Explainability & Disaster Intelligence
+These are saved best-epoch results on the same 3,150-tile validation split. The separately exported [ensemble demo](frontend/public/data/situation_report.csv) contains 276 true positives, six false positives, 158 true negatives and zero false negatives across 440 validation tiles. That gives 98.64% accuracy, 98.92% damage F1 and 100% recall on the subset. ConvNeXt alone had 99.46% F1 at a 0.5 threshold on the same export. The demo does not show an ensemble improvement over the strongest member. A 3,148-tile test split and [evaluation CLI](scripts/evaluate.py) exist. No blind-test result is published.
 
-### Grad-CAM Visual Heatmaps
-Highlights specific pixel regions driving the damage classification (e.g. missing shingles, blue tarps, standing floodwater, debris fields) for verification by human specialists.
+### Uncertainty and geographic triage
 
-### Epistemic Model Disagreement
-When models disagree significantly (e.g., ConvNeXt predicts 0.94 damage while RemoteCLIP predicts 0.40), the system automatically flags the tile with `HIGH_DISAGREEMENT` and routes it to the **Human Verification Queue**.
+- The pipeline uses the standard deviation and range of member scores to flag disagreement. Grad-CAM shows per-CNN attribution for individual assessments. The primary CNN's attribution stability is estimated using three Gaussian perturbations.
+- A local optional path compares frozen RemoteCLIP embeddings to damage and no-damage centroids. The [centroid artifact](experiments/results/remoteclip/remoteclip_centroids.joblib) is tracked. The classifier head and backbone weights are absent from GitHub, and the hosted configuration disables RemoteCLIP and the optional Moondream2 VLM.
+- Rules combine available uncertainty signals to suggest another satellite pass or drone inspection. These recommendations are advisory. Triage categories and reviewer actions support human verification. The deployed UI design stores its audit trail in the browser.
+- DBSCAN clusters flagged coordinates into inspection zones. The map displays the [NOAA HURDAT2 Harvey track](data/harvey_hurdat2_track.csv), and the pipeline computes proximity to that track. Triage scores prioritize candidate inspection areas. They have no validated interpretation as estimates of survivor likelihood.
 
-### AI Triage Priority
-Combines calibrated damage probability, model certainty, spatial cluster concentration, and disagreement penalty into an actionable operational triage rank:
-- 🔴 **HIGH PRIORITY**: Severe damage in concentrated impact zones.
-- 🟡 **MEDIUM PRIORITY**: Borderline predictions or high model disagreement requiring specialist review.
-- 🟢 **LOW PRIORITY**: Confirmed intact structures.
+## Run locally
 
----
+Use Node.js 22 or later with npm. From a fresh checkout:
 
-## 🛡️ 6. Human-in-the-Loop Feedback Loop
-
-```
-CURRENT SATELLITE DATA ──► AI TRIAGE ──► HUMAN VERIFICATION ──► NEW VERIFIED LABELS ──► IMPROVED FUTURE MODELS
-```
-The decision dashboard includes a built-in verification queue saving verified assessments to an audit log (`outputs/reports/human_reviews.json`).
-
----
-
-## 🚀 7. Quickstart & Usage
-
-### 1. Verify Dataset & Splits
-```bash
-python3 scripts/prepare_data.py
+```sh
+git clone https://github.com/06-aakash-06/IEEEMasathon.git
+cd IEEEMasathon/frontend
+npm ci
+npm run dev
 ```
 
-### 2. Run Test Suite
-```bash
-python3 -m unittest discover -s tests -p "test_*.py" -v
+Open [localhost:3000](http://localhost:3000) to browse the bundled case study. The Next.js dev server serves the demo data and reporting route. Live uploads use a separate Python function under `frontend/api/`; ordinary Next.js development does not serve that function. The hosted configuration resolves its CNN and optional autoencoder weights from external storage. A working live setup depends on compatible checkpoint access and a Python function runtime.
+
+To verify the committed data partition metadata from the repository root, use Python 3.11 and a virtual environment:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/prepare_data.py
+python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-### 3. Train the CNN Ensemble Members
-Each of ConvNeXt-Tiny, ResNet-50 (`resnet_rso`), and EfficientNet-B0 is fine-tuned from
-ImageNet-pretrained weights independently (`--pretrained` is on by default). Checkpoint
-filenames must match these registry names so `DamageAssessmentPipeline` can find them:
-```bash
-python3 scripts/train_model.py --model convnext      --epochs 8 --lr 5e-4 --num_workers 6
-python3 scripts/train_model.py --model resnet_rso     --epochs 8 --lr 1e-3 --num_workers 6
-python3 scripts/train_model.py --model efficientnet   --epochs 8 --lr 1e-3 --num_workers 6
-```
-> Use `--num_workers` matched to your CPU core count (see `sysctl -n hw.ncpu` on macOS) --
-> with `num_workers=0` the PIL-based D4 augmentation pipeline is CPU-bound and epochs can take
-> 10x longer.
+`prepare_data.py` checks the existing manifest. Reproducing model evaluation requires the original authorized imagery at the manifest paths and matching checkpoints. See the [frontend guide](frontend/README.md) for the app layout and live inference entry points.
 
-### 4. RemoteCLIP (frozen backbone + sklearn head)
-```bash
-python3 scripts/download_remoteclip_weights.py   # ~600MB, resumable
-python3 scripts/fit_remoteclip_head.py           # frozen embeddings -> LogisticRegression head
-```
-Only becomes an active ensemble member once BOTH steps succeed; otherwise the pipeline runs
-on the remaining 4 members and says so explicitly (Screen 6).
+## Repository guide
 
-### 5. Moondream2 (zero-shot VLM member)
-Weights are ~3.7GB and downloaded lazily on first use -- disabled by default on slow
-connections. Enable with:
-```bash
-export ENABLE_MOONDREAM=1
-```
+| Path | Purpose |
+| --- | --- |
+| [frontend/](frontend/) | Next.js, React, TypeScript and Leaflet UI, static demo exports and FastAPI function |
+| [src/](src/) | PyTorch models, preprocessing, inference, scikit-learn ensemble and geospatial logic |
+| [scripts/](scripts/) | Training, evaluation, dataset checks and demo export |
+| [backend/](backend/) | Standalone FastAPI backend from earlier development |
+| [data/](data/) and [notebooks/](notebooks/) | Split metadata, historical leakage audit and exploratory analysis |
+| [docs/](docs/) | Documentation index and historical records |
 
-### 6. Fit the Ensemble Stacker
-Fits both LogisticRegression and LightGBM on a validation-split sample, keeps whichever
-generalizes better on a held-out slice, and saves the calibrated stacker for the live pipeline:
-```bash
-python3 scripts/fit_ensemble.py --n_samples 500
-```
+The original Streamlit entry point remains in the tree for historical reference.
 
-### 7. Precompute the Dashboard Corpus
-Screens 1/2/4/5 read a precomputed batch (not live inference on every page load):
-```bash
-python3 scripts/run_batch_assessment.py --n_tiles 400
-```
+## Limitations and next experiments
 
-### 8. Evaluate on the Blind Test Split (touch once)
-```bash
-python3 scripts/evaluate.py --model convnext --checkpoint experiments/results/convnext_best.pt --split test
-```
-
-### 9. Run Single Image Inference (CLI)
-```bash
-python3 scripts/run_inference.py --image archive/train_another/damage/-95.061275_29.831535.jpeg --explain
-```
-
-### 10. Launch the Streamlit App
-```bash
-export PYTORCH_ENABLE_MPS_FALLBACK=1
-streamlit run app.py
-```
-Six screens, Streamlit's native multipage convention (`app.py` + `pages/2_zone.py` ..
-`pages/6_notes.py`), `st.session_state` carries `selected_zone_id` / `selected_tile_id`
-between them:
-
-| Screen | File | Purpose |
-|---|---|---|
-| 1 | `app.py` | Dashboard: metric cards, DBSCAN priority map, NOAA HURDAT2 track |
-| 2 | `pages/2_zone.py` | Zone detail: aggregate stats, storm proximity, tile grid |
-| 3 | `pages/3_tile.py` | Tile detail: live 5-model run, Grad-CAM, Moondream2 trace, confirm/flag/clear |
-| 4 | `pages/4_review.py` | Human review queue (mid-confidence tiles only) |
-| 5 | `pages/5_report.py` | Situation report, PDF/CSV export, low-bandwidth SMS digest |
-| 6 | `pages/6_notes.py` | Ensemble member status, thresholds, full audit trail |
+Evaluate on the reserved test split with spatial buffer or region holdouts, then test transfer to other storms and sensors. Validate score calibration and review coverage against observed errors. Compare reconstruction residuals against simpler baselines and annotated damage regions. Measure whether recommended reacquisition improves decisions before treating the sensing rules as an operational policy.

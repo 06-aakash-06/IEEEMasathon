@@ -1,8 +1,10 @@
 # Dataset Leakage Audit & Clean Split Report
 
+> Historical analysis. The committed manifest contains 20,992 tiles (14,694 train, 3,150 validation, 3,148 test) and 14,207 coordinate groups. Earlier counts below are preserved as recorded. The manifest has 4,897 undamaged training rows and 6,785 paired coordinate groups, each one lower than the historical report. Recorded hashes and exact coordinate groups remain disjoint across partitions. Raw image files are required to recheck source hashes.
+
 **Date**: 2026-08-29  
 **Random Seed**: `42`  
-**Output Artifacts**: [`data/clean_dataset.csv`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/data/clean_dataset.csv), [`data/split_summary.csv`](file:///Users/aakash/Documents/Hackathons/NEWMasathon/data/split_summary.csv)
+**Output Artifacts**: [`data/clean_dataset.csv`](clean_dataset.csv), [`data/split_summary.csv`](split_summary.csv)
 
 ---
 

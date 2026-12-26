@@ -1,4 +1,4 @@
-# Live single-tile / small-batch 5-model assessment for frontend/api/assess.py.
+# Live single-tile / small-batch three-CNN assessment for frontend/api/assess.py.
 # CPU-only torch build to keep the bundle well under the 5GB "large functions" cap.
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.5.1+cpu
